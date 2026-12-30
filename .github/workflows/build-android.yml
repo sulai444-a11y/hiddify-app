@@ -5,7 +5,7 @@ on:
   workflow_call:
     inputs:
       release:
-        description: Sign the build and upload it as an artifact. Off, the job only checks that it builds.
+        description: Upload the build as an artifact. Sign with the release key only if all Android signing secrets are set; otherwise use Gradle's debug signing fallback. Off, only build.
         type: boolean
         required: true
       channel:
@@ -82,8 +82,28 @@ jobs:
           platform: android-${{ matrix.target }}
           generated-code: ${{ inputs.generated-code }}
 
-      - name: Set up the signing key
+      - name: Check Android signing secrets
+        id: signing_secrets
         if: inputs.release
+        env:
+          ANDROID_SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY }}
+          ANDROID_SIGNING_STORE_PASSWORD: ${{ secrets.ANDROID_SIGNING_STORE_PASSWORD }}
+          ANDROID_SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_SIGNING_KEY_PASSWORD }}
+          ANDROID_SIGNING_KEY_ALIAS: ${{ secrets.ANDROID_SIGNING_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$ANDROID_SIGNING_KEY" &&
+                -n "$ANDROID_SIGNING_STORE_PASSWORD" &&
+                -n "$ANDROID_SIGNING_KEY_PASSWORD" &&
+                -n "$ANDROID_SIGNING_KEY_ALIAS" ]]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Android signing secrets are incomplete; using Gradle debug signing."
+          fi
+
+      - name: Set up the signing key
+        if: inputs.release && steps.signing_secrets.outputs.available == 'true'
         env:
           SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY }}
           STORE_PASSWORD: ${{ secrets.ANDROID_SIGNING_STORE_PASSWORD }}
@@ -158,6 +178,7 @@ jobs:
           cp build/app/outputs/bundle/release/app-release.aab out/hiddify-android-market.aab
 
       - name: Upload the artifact
+        # Artifact upload does not depend on Android signing-secret availability.
         if: inputs.release
         uses: actions/upload-artifact@v7
         with:

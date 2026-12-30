@@ -28,7 +28,7 @@ on:
   workflow_call:
     inputs:
       upload-artifact:
-        description: Sign the builds and publish them. Off, the run only checks that every platform builds.
+        description: Upload build artifacts and publish eligible releases. Android uses release signing only if all signing secrets are set.
         type: boolean
         default: true
       tag-name:
