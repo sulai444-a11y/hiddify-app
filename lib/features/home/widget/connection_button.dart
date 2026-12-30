@@ -252,8 +252,8 @@ class ConnectionButton extends HookConsumerWidget {
           enableFragment: freeProfile.neededFeatures?.contains('fragment'),
         ),
       );
-      if (ref.read(addProfileNotifierProvider).hasError ||
-          ref.read(activeProfileProvider).value == null) {
+      final activeProfile = await ref.read(activeProfileProvider.future);
+      if (ref.read(addProfileNotifierProvider).hasError || activeProfile == null) {
         ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile();
         return;
       }
