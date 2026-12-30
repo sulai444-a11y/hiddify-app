@@ -102,18 +102,14 @@ class ProxyEditorPage extends HookConsumerWidget {
           actions: [
             if (kind == ConfigItemKind.endpoint && type == 'awg')
               IconButton(
-                tooltip: 'Generate AmneziaWG 3.1 parameters',
+                tooltip: s.awgGeneratorTooltip,
                 icon: const Icon(Icons.auto_awesome_rounded),
                 onPressed: () async {
                   final apply = await showDialog<bool>(
                     context: context,
                     builder: (dialogContext) => AlertDialog(
-                      title: const Text('AmneziaWG 3.1 generator'),
-                      content: const Text(
-                        'This creates a fresh obfuscation parameter set with Header Protection. '
-                        'The same generated values and key must be configured on the server. '
-                        'This does not create a server or connection credentials.',
-                      ),
+                      title: Text(s.awgGeneratorTitle),
+                      content: Text(s.awgGeneratorBody),
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -121,7 +117,7 @@ class ProxyEditorPage extends HookConsumerWidget {
                         ),
                         FilledButton(
                           onPressed: () => Navigator.of(dialogContext).pop(true),
-                          child: const Text('Generate'),
+                          child: Text(s.awgGeneratorApply),
                         ),
                       ],
                     ),
