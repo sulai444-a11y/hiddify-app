@@ -4,6 +4,8 @@
 name: CI
 
 on:
+  push:
+    branches: [sul-vpn/android-build]
   workflow_dispatch:
     inputs:
       upload-artifact:
@@ -28,5 +30,5 @@ jobs:
     # except `release` (see there).
     permissions: write-all
     with:
-      upload-artifact: ${{ inputs.upload-artifact }}
-      platforms: ${{ inputs.platforms }}
+      upload-artifact: ${{ github.event_name == 'push' || inputs.upload-artifact }}
+      platforms: ${{ github.event_name == 'push' && 'apk' || inputs.platforms }}
