@@ -48,10 +48,10 @@ void main() {
   Map<String, dynamic> sent(ProviderContainer container) =>
       container.read(ConfigOptions.singboxConfigOptions).toJson();
 
-  test('the core gets fastest and a ten-minute test by default, and no balancer strategy', () async {
+  test('the core gets fastest and a five-minute health check by default, and no balancer strategy', () async {
     final container = await containerWith({});
     expect(sent(container)['default-proxy'], 'lowest');
-    expect(sent(container)['url-test-interval'], 600);
+    expect(sent(container)['url-test-interval'], 300);
     expect(sent(container).containsKey('balancer-strategy'), isFalse);
   });
 
@@ -100,7 +100,7 @@ void main() {
     expect(sent(container)['url-test-interval'], 60);
 
     await container.read(ConfigOptions.defaultProxy.notifier).update(DefaultProxy.stable);
-    expect(sent(container)['url-test-interval'], 600);
+    expect(sent(container)['url-test-interval'], 300);
   });
 
   test('a choice saved by an older version loads as its goal', () async {
@@ -166,7 +166,7 @@ void main() {
     for (final mode in DefaultProxy.values) {
       expect(find.text(mode.present(t)), findsOneWidget);
     }
-    expect(find.text(byDefault(10)), findsOneWidget);
+    expect(find.text(byDefault(5)), findsOneWidget);
 
     // a tap chooses the goal through the main group's notifier
     await tester.tap(find.text(DefaultProxy.gaming.present(t)));
