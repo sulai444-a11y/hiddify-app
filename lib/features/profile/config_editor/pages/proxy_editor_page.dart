@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/features/profile/config_editor/config_editor_data.dart';
+import 'package:hiddify/features/profile/config_editor/model/awg_parameter_generator.dart';
 import 'package:hiddify/features/profile/config_editor/model/config_document.dart';
 import 'package:hiddify/features/profile/config_editor/model/config_schema.dart';
 import 'package:hiddify/features/profile/config_editor/model/field_docs.dart';
@@ -99,6 +100,41 @@ class ProxyEditorPage extends HookConsumerWidget {
             ],
           ),
           actions: [
+            if (kind == ConfigItemKind.endpoint && type == 'awg')
+              IconButton(
+                tooltip: 'Generate AmneziaWG 3.1 parameters',
+                icon: const Icon(Icons.auto_awesome_rounded),
+                onPressed: () async {
+                  final apply = await showDialog<bool>(
+                    context: context,
+                    builder: (dialogContext) => AlertDialog(
+                      title: const Text('AmneziaWG 3.1 generator'),
+                      content: const Text(
+                        'This creates a fresh obfuscation parameter set with Header Protection. '
+                        'The same generated values and key must be configured on the server. '
+                        'This does not create a server or connection credentials.',
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.of(dialogContext).pop(false),
+                          child: Text(t.common.cancel),
+                        ),
+                        FilledButton(
+                          onPressed: () => Navigator.of(dialogContext).pop(true),
+                          child: const Text('Generate'),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (apply != true || !context.mounted) return;
+                  final existing = draft['awg'];
+                  draft['awg'] = {
+                    if (existing is Map<String, dynamic>) ...existing,
+                    ...generateAwg31Parameters(),
+                  };
+                  changed();
+                },
+              ),
             IconButton(
               tooltip: jsonView.value ? s.formView : s.jsonView,
               isSelected: jsonView.value,
