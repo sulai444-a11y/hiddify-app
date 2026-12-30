@@ -219,7 +219,16 @@ class ConnectionButton extends HookConsumerWidget {
     if (ref.read(activeProfileProvider).value == null) {
       // A fresh install can start with a free WARP profile instead of asking the user
       // to find and paste a subscription URL. Ask for the provider terms before importing it.
-      final freeProfiles = await ref.read(freeProfilesNotifierProvider.future);
+      final List<FreeProfile> freeProfiles;
+      try {
+        freeProfiles = await ref.read(freeProfilesNotifierProvider.future);
+      } catch (_) {
+        // A public profile list is optional: if the network is unavailable, keep the manual
+        // import path usable instead of leaving the Connect button with an uncaught error.
+        await dialogs.showNoActiveProfile();
+        ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile();
+        return;
+      }
       FreeProfile? freeProfile;
       for (final profile in freeProfiles) {
         if (profile.tags.en.any((tag) => tag.toLowerCase().contains('warp'))) {
@@ -252,6 +261,9 @@ class ConnectionButton extends HookConsumerWidget {
           enableFragment: freeProfile.neededFeatures?.contains('fragment'),
         ),
       );
+      // The stream may already have emitted the initial null value before the import finished.
+      // Recreate it so its first value reflects the newly saved active profile.
+      ref.invalidate(activeProfileProvider);
       final activeProfile = await ref.read(activeProfileProvider.future);
       if (ref.read(addProfileNotifierProvider).hasError || activeProfile == null) {
         ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile();
