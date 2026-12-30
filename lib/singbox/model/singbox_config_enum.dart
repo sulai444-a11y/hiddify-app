@@ -181,7 +181,7 @@ enum DefaultProxy {
 
   /// How often the servers are tested when the user has not chosen it: a game notices a server
   /// going bad within a minute.
-  Duration get defaultCheckInterval => this == gaming ? const Duration(minutes: 1) : const Duration(minutes: 10);
+  Duration get defaultCheckInterval => this == gaming ? const Duration(minutes: 1) : const Duration(minutes: 5);
 
   String present(TranslationsEn t) => switch (this) {
     lowest => t.pages.settings.autoSelect.lowest,
