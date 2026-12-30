@@ -35,8 +35,8 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
-    await container.listen(sharedPreferencesProvider.future, (_, _) {}).read();
-    await container.listen(translationsProvider.future, (_, _) {}).read();
+    container.listen(sharedPreferencesProvider.future, (_, _) {}).read();
+    container.listen(translationsProvider.future, (_, _) {}).read();
     container.listen(connectionNotifierProvider, (_, _) {});
     await container.read(connectionNotifierProvider.future);
     final notifier = container.read(connectionNotifierProvider.notifier);

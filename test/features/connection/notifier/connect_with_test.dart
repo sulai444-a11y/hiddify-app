@@ -129,12 +129,12 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
-    await container.listen(sharedPreferencesProvider.future, (_, _) {}).read();
-    await container.listen(translationsProvider.future, (_, _) {}).read();
-    await container.listen(appDirectoriesProvider.future, (_, _) {}).read();
-    await container.listen(appInfoProvider.future, (_, _) {}).read();
-    await container.listen(profileRepositoryProvider.future, (_, _) {}).read();
-    await container.listen(activeProfileProvider.future, (_, _) {}).read();
+    container.listen(sharedPreferencesProvider.future, (_, _) {}).read();
+    container.listen(translationsProvider.future, (_, _) {}).read();
+    container.listen(appDirectoriesProvider.future, (_, _) {}).read();
+    container.listen(appInfoProvider.future, (_, _) {}).read();
+    container.listen(profileRepositoryProvider.future, (_, _) {}).read();
+    container.listen(activeProfileProvider.future, (_, _) {}).read();
     container.listen(connectionNotifierProvider, (_, _) {});
     await container.read(connectionNotifierProvider.future);
 

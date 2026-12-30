@@ -19,10 +19,11 @@ and name; when a page and the code disagree, the code is right and the page need
   diagnostics file.
 - [Network check](network-check.md): what the network lets through without the VPN, and the kind
   of proxy that can get out.
-- [FilterNet report](filternet.md): Settings → Advanced → "Analyse filternet", a full report on the
-  network and its filtering, made by FilterNet.
+- [FilterNet report](filternet.md): an optional report on network filtering; its menu entry is
+  temporarily hidden in the simplified interface.
 - [Platforms](platforms.md): Android, iOS, macOS, Windows and Linux: processes, VPN services,
   native channels.
+- [Branding](branding.md): shared logo assets and their Android and Flutter resource mappings.
 - [Desktop control](desktop-control.md): the tray menu, `HiddifyCli app`, the terminal proxy
   command, and the recovery after sleep.
 - [Global hotkeys](hotkeys.md): keyboard shortcuts to connect or disconnect and to switch the

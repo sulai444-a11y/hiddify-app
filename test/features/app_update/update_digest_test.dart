@@ -362,7 +362,7 @@ class _AppInfo extends AppInfo {
 
 /// The app asks the core to download the update. This one writes [client]'s payload and reports success.
 class _Core extends HiddifyCoreService {
-  _Core(Ref ref, this.client) : super(ref, core: CoreInterface());
+  _Core(super.ref, this.client) : super(core: CoreInterface());
 
   final _DownloadClient client;
 

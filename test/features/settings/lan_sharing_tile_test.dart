@@ -31,7 +31,7 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     final container = ProviderContainer(
       overrides: [
-        translationsProvider.overrideWith((ref) => t!),
+        translationsProvider.overrideWith((ref) => t),
         sharedPreferencesProvider.overrideWith((ref) => preferences),
       ],
     );

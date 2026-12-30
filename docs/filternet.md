@@ -3,9 +3,8 @@
 A page that runs [FilterNet](https://github.com/v7lthronyx1/filternet), by Aiden Azad (V7lthronyx,
 MIT license), from the device and without the VPN, and gives its report: one offline HTML page in
 Persian and English that the user opens in a browser, saves as a PDF, or sends with a complaint.
-It is reached from Settings → Advanced (`AdvancedPage`, route `advanced`,
-`/settings/advanced`), route `filternet` (`/settings/advanced/filternet`). The page credits the
-project and links to it.
+The report implementation and route (`/settings/advanced/filternet`) remain, but the menu entry is
+temporarily hidden in the simplified interface. The page credits the project and links to it.
 
 What FilterNet measures: DNS on UDP and TCP 53, 5353 and HTTPS records (and whether answers are
 injected), DNS over HTTPS and TLS, QUIC and DoQ and some alternative ports, TLS blocks by SNI and
@@ -18,7 +17,7 @@ suggests protocols that can get through.
 
 | File | What it holds |
 |---|---|
-| `lib/features/settings/overview/sections/advanced_page.dart` | `AdvancedPage`: the advanced menu, with the FilterNet entry |
+| `lib/features/settings/overview/sections/advanced_page.dart` | `AdvancedPage`: the advanced menu; the FilterNet entry is temporarily hidden |
 | `lib/features/filternet/widget/filternet_report_page.dart` | `FilternetReportPage`: what it does, the start and stop buttons, the progress, open, save and share, the credit |
 | `lib/features/filternet/notifier/filternet_report_notifier.dart` | `FilternetReportNotifier` (one run, its state), `filternetReportRequestProvider` (region and language), `filternetReportSourceProvider`, `filternetReportDirProvider` |
 | `lib/features/filternet/data/filternet_report_server.dart` | `FilternetReportServer`: loopback-only HTTP server used to open the HTML report in a browser on iOS |

@@ -393,7 +393,8 @@ class ProxiesOverviewNotifier extends _$ProxiesOverviewNotifier with AppLogger {
   Future<void> changeProxy(String groupTag, String outboundTag) async {
     loggy.debug("changing proxy, group: [$groupTag] - outbound: [$outboundTag]");
     if (!state.hasValue) return;
-    final outbounds = state.value!;
+    final outbounds = state.value;
+    if (outbounds == null) return;
     final previous = outbounds.selected;
     final previousPin = _pinned;
     _showSelected(outbounds, outboundTag);

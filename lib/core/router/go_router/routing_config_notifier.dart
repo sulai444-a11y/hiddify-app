@@ -27,11 +27,11 @@ import 'package:hiddify/features/route_rules/overview/generic_list_page.dart';
 import 'package:hiddify/features/route_rules/overview/package_names_page.dart';
 import 'package:hiddify/features/route_rules/overview/rule_page.dart';
 import 'package:hiddify/features/settings/overview/sections/advanced_page.dart';
+import 'package:hiddify/features/settings/overview/sections/auto_select_page.dart';
 import 'package:hiddify/features/settings/overview/sections/chain_options_page.dart';
 import 'package:hiddify/features/settings/overview/sections/dns_options_page.dart';
 import 'package:hiddify/features/settings/overview/sections/general_page.dart';
 import 'package:hiddify/features/settings/overview/sections/inbound_options_page.dart';
-import 'package:hiddify/features/settings/overview/sections/auto_select_page.dart';
 import 'package:hiddify/features/settings/overview/sections/routing_options_page.dart';
 import 'package:hiddify/features/settings/overview/sections/subscription_page.dart';
 import 'package:hiddify/features/settings/overview/sections/tls_tricks_page.dart';
@@ -56,14 +56,6 @@ final branchesScope = <String, FocusScopeNode>{
 final loadingConfig = RoutingConfig(
   routes: <RouteBase>[GoRoute(path: '/home', builder: (context, state) => const Material())],
 );
-
-String getNameOfBranch(bool isMobileBreakpoint, bool showProfilesAction, int index) => isMobileBreakpoint
-    ? ['home', 'settings'][index]
-    : ['home', if (showProfilesAction) 'profiles', 'connections', 'settings', 'logs', 'about'][index];
-
-int getIndexOfBranch(bool isMobileBreakpoint, bool showProfilesAction, String name) => isMobileBreakpoint
-    ? ['home', 'settings'].indexOf(name)
-    : ['home', if (showProfilesAction) 'profiles', 'connections', 'settings', 'logs', 'about'].indexOf(name);
 
 @Riverpod(keepAlive: true)
 class RoutingConfigNotifier extends _$RoutingConfigNotifier {
@@ -178,9 +170,7 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                         pageBuilder: (_, state) => customTransition(
                           TransitionType.fade,
                           state.pageKey,
-                          ProfileDetailsPage(
-                            id: state.pathParameters['id']!,
-                          ),
+                          ProfileDetailsPage(id: state.pathParameters['id']!),
                         ),
                       ),
                   ],
@@ -201,23 +191,10 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                         pageBuilder: (_, state) => customTransition(
                           TransitionType.fade,
                           state.pageKey,
-                          ProfileDetailsPage(
-                            id: state.pathParameters['id']!,
-                          ),
+                          ProfileDetailsPage(id: state.pathParameters['id']!),
                         ),
                       ),
                     ],
-                  ),
-                ],
-              ),
-            if (!isMobileBreakpoint)
-              StatefulShellBranch(
-                routes: <GoRoute>[
-                  GoRoute(
-                    name: 'connections',
-                    path: '/connections',
-                    builder: (_, _) =>
-                        FocusScope(node: branchesScope['connections'], child: const ConnectionsPage()),
                   ),
                 ],
               ),
@@ -302,8 +279,11 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                         GoRoute(
                           name: 'routeTest',
                           path: 'route-test',
-                          pageBuilder: (_, state) =>
-                              customTransition(TransitionType.slide, state.pageKey, const ConnectionsPage(openRouteTest: true)),
+                          pageBuilder: (_, state) => customTransition(
+                            TransitionType.slide,
+                            state.pageKey,
+                            const ConnectionsPage(openRouteTest: true),
+                          ),
                         ),
                         GoRoute(
                           name: 'appList',
@@ -381,28 +361,25 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                 ),
               ],
             ),
-            if (!isMobileBreakpoint) ...[
-              StatefulShellBranch(
-                routes: <GoRoute>[
-                  GoRoute(
-                    name: 'logs',
-                    path: '/logs',
-                    builder: (_, _) => FocusScope(node: branchesScope['logs'], child: const LogsPage()),
-                  ),
-                ],
-              ),
-              StatefulShellBranch(
-                routes: <GoRoute>[
-                  GoRoute(
-                    name: 'about',
-                    path: '/about',
-                    builder: (_, _) => FocusScope(node: branchesScope['about'], child: const AboutPage()),
-                  ),
-                ],
-              ),
-            ],
           ],
         ),
+        if (!isMobileBreakpoint) ...[
+          GoRoute(
+            name: 'connections',
+            path: '/connections',
+            builder: (_, _) => FocusScope(node: branchesScope['connections'], child: const ConnectionsPage()),
+          ),
+          GoRoute(
+            name: 'logs',
+            path: '/logs',
+            builder: (_, _) => FocusScope(node: branchesScope['logs'], child: const LogsPage()),
+          ),
+          GoRoute(
+            name: 'about',
+            path: '/about',
+            builder: (_, _) => FocusScope(node: branchesScope['about'], child: const AboutPage()),
+          ),
+        ],
         GoRoute(name: 'intro', path: '/intro', builder: (_, _) => const IntroPage()),
       ],
     );

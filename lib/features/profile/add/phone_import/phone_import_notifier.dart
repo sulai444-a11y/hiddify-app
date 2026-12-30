@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -132,6 +133,8 @@ class PhoneImportState {
 /// has a new address and secret.
 @riverpod
 class PhoneImport extends _$PhoneImport {
+  static const _phoneImportLogoAsset = 'assets/branding/prepared/flutter/phone-import-128.png';
+
   PhoneImportServer? _server;
 
   @override
@@ -146,7 +149,14 @@ class PhoneImport extends _$PhoneImport {
     if (address == null || address.isLoopback || !isLocalNetwork(address)) throw const PhoneImportNoNetwork();
 
     final t = ref.read(translationsProvider).requireValue;
-    final server = await PhoneImportServer.start(address, receiverText(t).page);
+    final logo = await rootBundle.load(_phoneImportLogoAsset);
+    final logoDataUri =
+        'data:image/png;base64,${base64Encode(logo.buffer.asUint8List(logo.offsetInBytes, logo.lengthInBytes))}';
+    final server = await PhoneImportServer.start(
+      address,
+      receiverText(t).page,
+      logoDataUri: logoDataUri,
+    );
     _server = server;
     final entries = server.entries.listen((entry) {
       final current = state.value;

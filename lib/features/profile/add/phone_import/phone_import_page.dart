@@ -22,12 +22,13 @@ typedef PhoneImportPageText = ({
   String footer,
 });
 
-/// The page a phone opens: the Hiddify mark, then a guide of four steps, the third holding the
+/// The page a phone opens: the SUL VPN mark, then a guide of four steps, the third holding the
 /// form that posts to [action]. Once a text was [sent], the first three are checked and the last,
 /// confirming on the TV, stands out. One self-contained document: no script, nothing loaded.
 String phoneImportPage(
   PhoneImportPageText t, {
   required String action,
+  required String logoDataUri,
   required int maxText,
   required bool sent,
   String? error,
@@ -61,7 +62,7 @@ String phoneImportPage(
     '<meta name="theme-color" content="#455FE9">',
     '<meta name="referrer" content="no-referrer">',
     '<title>${e(t.title)}</title><style>$_css</style></head><body><main class="wrap">',
-    '<header class="brand"><span class="logo">$_logo</span><span class="word">Hiddify</span></header>',
+    '<header class="brand"><span class="logo"><img src="${e(logoDataUri)}" alt=""></span><span class="word">SUL VPN</span></header>',
     '<h1>${e(t.title)}</h1><p class="intro">${e(t.intro)}</p>',
     notice,
     '<ol class="steps">',
@@ -74,15 +75,6 @@ String phoneImportPage(
     '</main></body></html>',
   ].join();
 }
-
-/// The Hiddify mark (assets/images/logo.svg), in white for its tile.
-final _logo = [
-  '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff">',
-  '<path d="M47.1582 14.4283C47.1582 13.8368 47.4684 13.2886 47.9757 12.9842L61.4494 4.89891C62.5721 4.22529 64.0003 5.03389 64.0003 6.34306V20.2103C64.0003 21.1405 63.2461 21.8945 62.3161 21.8945H48.8424C47.9124 21.8945 47.1582 21.1405 47.1582 20.2103V14.4283Z"/>',
-  '<path fill-rule="evenodd" d="M24.3966 26.4593C23.8893 26.7637 23.5789 27.3118 23.5789 27.9034V43.7921L23.5789 45.4751L23.5789 45.4763L23.5789 48.0001C23.5789 48.9301 22.8249 49.6001 21.8947 49.6001H18.5263C17.5962 49.6001 16.8421 48.9301 16.8421 48.0001V45.4751V34.976C16.8421 33.6669 15.4139 32.8583 14.2913 33.5319L0.817607 41.6171C0.310362 41.9216 0 42.4696 0 43.0615V60.6342C0 61.5642 0.754048 62.3184 1.68421 62.3184H15.1579C16.0881 62.3184 16.8421 61.5642 16.8421 60.6342V58.9488V56.8314C16.8421 55.9011 17.5962 55.3376 18.5263 55.3376H21.8947C22.8249 55.3376 23.5789 55.9011 23.5789 56.8314V58.9488L23.5789 60.6342C23.5789 61.5642 24.333 62.3184 25.2632 62.3184H38.7368C39.6669 62.3184 40.4211 61.5642 40.4211 60.6342V45.4763V43.7921V19.8182C40.4211 18.509 38.9928 17.7004 37.8701 18.374L24.3966 26.4593Z"/>',
-  '<path d="M47.1592 28.7999V60.7999C47.1592 61.6836 47.9132 62.3999 48.8434 62.3999H62.3171C63.2472 62.3999 64.0013 61.6836 64.0013 60.7999V28.7999C64.0013 27.9162 63.2472 27.1999 62.3171 27.1999H48.8434C47.9132 27.1999 47.1592 27.9162 47.1592 28.7999Z"/>',
-  '</g></svg>',
-].join();
 
 /// Material icons, filled by the page's styles.
 const _icons = {
@@ -112,8 +104,8 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Vazirmatn,Tahoma,sans-serif;color:var(--text);background:radial-gradient(900px 420px at 50% -160px,rgba(69,95,233,.30),transparent 72%),var(--bg)}
 .wrap{max-width:560px;margin:0 auto;padding:28px 18px calc(32px + env(safe-area-inset-bottom))}
 .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 22px}
-.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 10px 26px rgba(69,95,233,.38)}
-.logo svg{width:26px;height:26px}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#050416;box-shadow:0 10px 26px rgba(69,95,233,.38)}
+.logo img{width:46px;height:46px;object-fit:contain}
 .word{font-size:22px;font-weight:700;letter-spacing:.2px}
 h1{margin:0 0 8px;font-size:clamp(22px,6vw,28px);line-height:1.25;text-align:center}
 .intro{max-width:430px;margin:0 auto 24px;color:var(--muted);text-align:center}

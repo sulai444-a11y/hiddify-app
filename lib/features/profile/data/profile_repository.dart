@@ -4,11 +4,9 @@ import 'package:dio/dio.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hiddify/features/connection/data/connection_repository.dart' show withChainProfileContentFrom;
-import 'package:hiddify/singbox/model/singbox_config_option.dart';
 import 'package:hiddify/core/db/db.dart';
-
 import 'package:hiddify/core/utils/exception_handler.dart';
+import 'package:hiddify/features/connection/data/connection_repository.dart' show withChainProfileContentFrom;
 import 'package:hiddify/features/profile/data/ovpn_trust_store.dart';
 import 'package:hiddify/features/profile/data/profile_credentials.dart';
 import 'package:hiddify/features/profile/data/profile_data_mapper.dart';
@@ -23,6 +21,7 @@ import 'package:hiddify/features/profile/model/received_subscription.dart';
 import 'package:hiddify/features/profile/model/skipped_links.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service.dart';
+import 'package:hiddify/singbox/model/singbox_config_option.dart';
 import 'package:hiddify/utils/custom_loggers.dart';
 import 'package:hiddify/utils/idna.dart';
 import 'package:hiddify/utils/link_parsers.dart';
@@ -450,10 +449,14 @@ class ProfileRepositoryImpl with ExceptionHandler, InfraLogger implements Profil
   @override
   TaskEither<ProfileFailure, Unit> offlineUpdate(ProfileEntity profile, String nContent) =>
       TaskEither.tryCatch(
-        () async => await _profileDataSource.getById(profile.id).then((profEntry) => profEntry?.toEntity()),
-        ProfileFailure.unexpected,
+        () async {
+          final profEntry = await _profileDataSource.getById(profile.id);
+          if (profEntry == null) throw const ProfileFailure.notFound();
+          return profEntry.toEntity();
+        },
+        (error, stackTrace) => error is ProfileFailure ? error : ProfileFailure.unexpected(error, stackTrace),
       ).flatMap((oProfile) {
-        if (oProfile == null || oProfile.runtimeType != profile.runtimeType) throw const ProfileFailure.notFound();
+        if (oProfile.runtimeType != profile.runtimeType) throw const ProfileFailure.notFound();
         if (profile.userOverride == null) loggy.warning('Updaing profile content with "userOverride" == null');
         final id = oProfile.id;
         final file = _profilePathResolver.file(id);

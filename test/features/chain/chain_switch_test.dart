@@ -95,7 +95,7 @@ void main() {
     await c.read(sharedPreferencesProvider.future);
     c.listen(activeChainProvider, (_, _) {});
     if (connected) c.listen(connectionNotifierProvider, (_, _) {});
-    await c.listen(activeProfileProvider.future, (_, _) {}).read();
+    c.listen(activeProfileProvider.future, (_, _) {}).read();
     return c;
   }
 

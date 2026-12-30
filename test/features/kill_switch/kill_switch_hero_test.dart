@@ -31,7 +31,7 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       SharedPreferences.setMockInitialValues({'kill-switch': on});
-      final t = (await tester.runAsync(() => AppLocale.fa.build()))!;
+      final t = await tester.runAsync(() => AppLocale.fa.build());
       final container = ProviderContainer(overrides: [translationsProvider.overrideWith((ref) => t)]);
       addTearDown(container.dispose);
       await container.read(sharedPreferencesProvider.future);

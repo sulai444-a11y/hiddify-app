@@ -3,6 +3,9 @@ gradle-wrapper.jar
 /captures/
 /gradlew
 /gradlew.bat
+!/gradlew
+!/gradlew.bat
+!/gradle/wrapper/gradle-wrapper.jar
 /local.properties
 GeneratedPluginRegistrant.java
 

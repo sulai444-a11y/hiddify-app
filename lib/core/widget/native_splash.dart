@@ -3,14 +3,13 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hiddify/utils/platform_utils.dart';
 
-const _logo = 'assets/images/logo.svg';
+const _logo = 'assets/branding/prepared/flutter/ui-mark-512.png';
 const _light = Color(0xFFFBF8FF);
 const _dark = Color(0xFF121318);
 
-/// The native splash, the Hiddify logo on the app's background, from the tap until the app shows its first
+/// The native splash, the SUL VPN mark on the app's background, from the tap until the app shows its first
 /// screen. Removed once: removing it twice fails an assertion.
 ///
 /// Desktop has no native splash: the window is shown during bootstrap, long before the app's first screen,
@@ -22,13 +21,23 @@ abstract final class NativeSplash {
 
   static bool get _drawn => !kIsWeb && PlatformUtils.isDesktop;
 
-  /// Reads and parses the logo into flutter_svg's cache. A logo widget only starts that work when it is
-  /// first built, and it ends some frames later; the splash goes after the first frame of the app, so the
-  /// logo in the home title was an empty box for a moment (#2800). With the bytes cached it is drawn at
-  /// once. Started by [preserve] and awaited, for a limited time, before the app runs.
+  /// Decodes the mark into Flutter's image cache before the home title first draws it (#2800).
   static Future<void> precacheLogo() => _logoCached ??= () async {
-    // loadBytes itself keeps what it reads in svg.cache, under the key a logo widget asks for
-    await SvgAssetLoader(_logo).loadBytes(null);
+    final stream = const AssetImage(_logo).resolve(ImageConfiguration.empty);
+    final decoded = Completer<void>();
+    late final ImageStreamListener listener;
+    listener = ImageStreamListener(
+      (_, _) {
+        stream.removeListener(listener);
+        decoded.complete();
+      },
+      onError: (Object error, StackTrace? stackTrace) {
+        stream.removeListener(listener);
+        decoded.completeError(error, stackTrace);
+      },
+    );
+    stream.addListener(listener);
+    await decoded.future;
   }();
   static Future<void>? _logoCached;
 
@@ -67,7 +76,7 @@ class _Splash extends StatelessWidget {
     final dark = View.of(context).platformDispatcher.platformBrightness == Brightness.dark;
     return ColoredBox(
       color: dark ? _dark : _light,
-      child: Center(child: SvgPicture.asset(_logo, width: 96, height: 96)),
+      child: Center(child: Image.asset(_logo, width: 96, height: 96)),
     );
   }
 }

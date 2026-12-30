@@ -51,7 +51,7 @@ void main() {
       return call.method != 'is_ignoring_battery_optimizations' || ignoring;
     });
     addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(platform, null));
-    final t = (await tester.runAsync(locale.build))!;
+    final t = await tester.runAsync(locale.build);
     final container = ProviderContainer(
       overrides: [
         translationsProvider.overrideWith((ref) => t),

@@ -17,7 +17,7 @@ void main() {
   });
 
   Future<Translations> show(WidgetTester tester, AppLocale locale, double width) async {
-    final t = built[locale]!;
+    final t = built[locale];
     tester.view.physicalSize = Size(width, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);

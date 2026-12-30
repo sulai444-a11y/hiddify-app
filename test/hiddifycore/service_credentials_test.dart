@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -15,7 +14,8 @@ import 'test_grpc_server.dart';
 /// Another program on the VPN service's port got the control secret with the app's first call.
 void main() {
   test('the secret goes to the service with the pinned certificate only', () async {
-    final service = _identity(), other = _identity();
+    final service = _identity();
+    final other = _identity();
     final credentials = serviceCredentials(service.certificate);
 
     final own = await _serve(service);

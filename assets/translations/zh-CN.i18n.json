@@ -1,6 +1,6 @@
 {
   "common": {
-    "appTitle": "Hiddify",
+    "appTitle": "SUL VPN",
     "start": "开始",
     "version": "版本",
     "ok": "确定",
@@ -99,7 +99,7 @@
   "intro": {
     "banner": "畅享无限制网络的所需一切",
     "termsAndPolicyCaution(rich)": "继续即表示您同意 ${tap(@:pages.about.termsAndConditions)}",
-    "info(rich)": "由 Hiddify 用 ❤️ 制作。${tap_source(开源)} 和 ${tap_license(许可证)}"
+    "info(rich)": "由 SUL VPN 用 ❤️ 制作。${tap_source(开源)} 和 ${tap_license(许可证)}"
   },
   "pages": {
     "home": {
@@ -111,7 +111,7 @@
       "tapProfileToSwitch": "点按配置文件以切换"
     },
     "homeWidget": {
-      "openApp": "打开 Hiddify",
+      "openApp": "打开 SUL VPN",
       "tapAgainToStop": "再点一次以停止",
       "actions": {
         "update": "更新订阅",
@@ -129,7 +129,7 @@
         "buttons": "按钮",
         "buttonsHint": "显示在小组件下方的一行",
         "save": "保存",
-        "noProfiles": "打开一次 Hiddify，即可在此列出你的配置文件。"
+        "noProfiles": "打开一次 SUL VPN，即可在此列出你的配置文件。"
       }
     },
     "proxies": {
@@ -292,7 +292,7 @@
         "share": "分享",
         "edit": "编辑",
         "shareTitle": "分享代理",
-        "configHint": "仅包含这个代理，以及它所经过的代理。Hiddify 会像导入其他配置一样导入它。",
+        "configHint": "仅包含这个代理，以及它所经过的代理。SUL VPN 会像导入其他配置一样导入它。",
         "editTitle": "作为新配置文件编辑",
         "editMsg": "“${name}”会被复制到一个可编辑的新配置文件。原件保持不变，因为订阅每次更新都会替换其中的代理。",
         "editConfirm": "复制并编辑",
@@ -312,7 +312,7 @@
       "serverUpgrade": {
         "badge": "服务器需要更新",
         "title": "此服务器需要更新",
-        "realityClassicalKeyShare": "此 REALITY 服务器未响应当前版本 Hiddify 的握手，因此 Hiddify 会使用较旧、较小的握手方式连接它。这种回退是临时的，将于 ${date} 移除：之后除非服务器更新，否则将无法再通过 Hiddify 使用。",
+        "realityClassicalKeyShare": "此 REALITY 服务器未响应当前版本 SUL VPN 的握手，因此 SUL VPN 会使用较旧、较小的握手方式连接它。这种回退是临时的，将于 ${date} 移除：之后除非服务器更新，否则将无法再通过 SUL VPN 使用。",
         "unknown": "此服务器依赖一种兼容模式（$id），该模式将于 ${date} 移除。",
         "advice": "如果你运行此服务器，请把它的 Xray 核心更新到最新版本（在 3x-ui、Marzban 或你的面板中）。如果不是，请把这条消息发给你的服务商。",
         "profile": "此配置文件中的一台服务器需要更新"
@@ -330,7 +330,7 @@
         "received": "收到来自手机的内容",
         "from": "来自 $address",
         "page": {
-          "title": "发送到电视上的 Hiddify",
+          "title": "发送到电视上的 SUL VPN",
           "intro": "只需四步即可把订阅添加到电视，无需用遥控器输入。",
           "steps": {
             "network": {
@@ -362,14 +362,14 @@
       "fromDevice": {
         "button": "其他设备",
         "title": "从其他设备添加",
-        "scan": "在装有 Hiddify 的手机上，从“分享 › 发送到其他设备”扫描此代码。也可以用任意手机的相机扫描，或在另一台设备的 Hiddify 或浏览器中输入下面的地址。",
-        "sameNetwork": "两台设备必须在同一个本地网络中。如果防火墙询问，请允许 Hiddify 访问专用网络。",
+        "scan": "在装有 SUL VPN 的手机上，从“分享 › 发送到其他设备”扫描此代码。也可以用任意手机的相机扫描，或在另一台设备的 SUL VPN 或浏览器中输入下面的地址。",
+        "sameNetwork": "两台设备必须在同一个本地网络中。如果防火墙询问，请允许 SUL VPN 访问专用网络。",
         "noNetwork": "这台电脑不在本地网络中。请连接 Wi-Fi 或有线网络，以添加来自其他设备的链接。",
         "locked": "尝试的错误代码太多，已锁定。关闭后重新打开即可获得新代码。",
         "received": "已从其他设备接收",
         "from": "来自 $address",
         "page": {
-          "title": "发送到电脑上的 Hiddify",
+          "title": "发送到电脑上的 SUL VPN",
           "intro": "只需四步，就能为你的电脑添加订阅。",
           "steps": {
             "network": {
@@ -386,7 +386,7 @@
             },
             "confirm": {
               "title": "在电脑上确认",
-              "body": "链接会显示在电脑上的 Hiddify 中。在那里点击导入。在确认之前不会添加任何内容。"
+              "body": "链接会显示在电脑上的 SUL VPN 中。在那里点击导入。在确认之前不会添加任何内容。"
             }
           },
           "label": "订阅链接",
@@ -395,7 +395,7 @@
           "sentTitle": "已发送到你的电脑",
           "sent": "现在在电脑上点击导入即可添加。你可以在下面再发送一个链接。",
           "empty": "请先粘贴链接。",
-          "footer": "此页面仅在电脑上的 Hiddify 打开“其他设备”时可用，且仅限本地网络。"
+          "footer": "此页面仅在电脑上的 SUL VPN 打开“其他设备”时可用，且仅限本地网络。"
         }
       },
       "qrImage": {
@@ -414,7 +414,7 @@
         "unsupported": "此桌面环境不允许应用捕获屏幕。请将二维码保存为图片，然后用“文件”添加。",
         "permission": {
           "title": "允许屏幕录制",
-          "message": "请在“系统设置”中开启 Hiddify。",
+          "message": "请在“系统设置”中开启 SUL VPN。",
           "openSettings": "打开设置"
         }
       },
@@ -475,7 +475,7 @@
         "unlock": "用密码解锁",
         "unlockMsg": "输入服务商提供的解密密码，将此配置文件转换为普通配置文件。",
         "unlocked": "此配置文件现在是普通配置文件",
-        "cannotOpen": "此版本的 Hiddify 无法打开为应用加密的配置。请使用官方版本。",
+        "cannotOpen": "此版本的 SUL VPN 无法打开为应用加密的配置。请使用官方版本。",
         "notALinkOrConfig": "无法打开加密内容：${reason}",
         "persian": "波斯语",
         "english": "英语",
@@ -484,7 +484,7 @@
         "decryptionPassword": "解密密码（可选）",
         "decryptionPasswordHint": "有了它（且仅有它）才能将配置恢复为普通配置",
         "publicKey": "配置加密公钥",
-        "publicKeyMsg": "服务商用此密钥为 Hiddify 加密配置（HiddifyCli config encrypt）。"
+        "publicKeyMsg": "服务商用此密钥为 SUL VPN 加密配置（HiddifyCli config encrypt）。"
       },
       "reorder": "拖动以重新排序",
       "share": {
@@ -494,25 +494,25 @@
         "tooLargeToCopy": "内容过大，无法放入剪贴板：请以文件形式分享或保存",
         "toDevice": {
           "button": "发送到其他设备",
-          "scanHint": "在另一台设备上打开 Hiddify，点按 + 添加配置文件：电视会直接显示代码，电脑会在“其他设备”下显示。然后扫描它。两台设备必须在同一网络中。",
-          "typeHint": "在另一台设备上打开 Hiddify，点按 + 添加配置文件，选择“其他设备”（电视会自动显示）。输入它显示的地址。两台设备必须在同一网络中。",
+          "scanHint": "在另一台设备上打开 SUL VPN，点按 + 添加配置文件：电视会直接显示代码，电脑会在“其他设备”下显示。然后扫描它。两台设备必须在同一网络中。",
+          "typeHint": "在另一台设备上打开 SUL VPN，点按 + 添加配置文件，选择“其他设备”（电视会自动显示）。输入它显示的地址。两台设备必须在同一网络中。",
           "typeLabel": "地址",
           "send": "发送",
           "sent": "已发送。请在另一台设备上按导入以添加。",
-          "notCode": "这不是 Hiddify 为此显示的地址。请在另一台设备上点按 + 添加配置文件以显示地址。",
+          "notCode": "这不是 SUL VPN 为此显示的地址。请在另一台设备上点按 + 添加配置文件以显示地址。",
           "expired": "另一台设备在此地址不再接收链接。请检查地址，或在那边重新打开并使用新地址。",
           "busy": "另一台设备等待的链接太多。请在那边的设备上导入或丢弃一些链接后再试。",
-          "unreachable": "无法连接到另一台设备。请确保两台设备在同一网络中，并且其防火墙允许 Hiddify。"
+          "unreachable": "无法连接到另一台设备。请确保两台设备在同一网络中，并且其防火墙允许 SUL VPN。"
         },
         "mode": {
           "lockStep": "锁定",
-          "lockStepHint": "为 Hiddify 应用加密",
+          "lockStepHint": "为 SUL VPN 应用加密",
           "lockNone": "无",
           "lockNoneHint": "任何人都能读取",
           "lockFields": "重要部分",
           "lockFieldsHint": "服务器、地址和密钥会被加密；其余部分仍可编辑",
           "lockWhole": "全部",
-          "lockWholeHint": "全部加密；只有 Hiddify 能运行它",
+          "lockWholeHint": "全部加密；只有 SUL VPN 能运行它",
           "linkOnly": "只有链接被伪装：订阅的内容仍以明文来自其服务器",
           "noLockEncrypted": "已加密：只能再伪装",
           "disguiseStep": "伪装",
@@ -543,11 +543,11 @@
           "openNone": "无",
           "openDevice": "设备 ID",
           "openPassword": "密码",
-          "openNoneHint": "任何装有 Hiddify 的人都能打开",
-          "openNoneReadableHint": "任何装有 Hiddify 的人都能打开，且文本本身可读",
-          "openNoneDisguisedHint": "伪装文本始终为 Hiddify 应用加密：任何 Hiddify 都能打开",
-          "openDeviceHint": "Hiddify 只会在此 ID 的设备上自动打开；在其他设备上，该 ID 就是它的密码。粘贴接收方的 ID 可使其只能由对方打开。留空则只需要 Hiddify 应用。",
-          "openPasswordHint": "Hiddify 仅凭此密码才能打开。留空则只需要 Hiddify 应用。",
+          "openNoneHint": "任何装有 SUL VPN 的人都能打开",
+          "openNoneReadableHint": "任何装有 SUL VPN 的人都能打开，且文本本身可读",
+          "openNoneDisguisedHint": "伪装文本始终为 SUL VPN 应用加密：任何 SUL VPN 都能打开",
+          "openDeviceHint": "SUL VPN 只会在此 ID 的设备上自动打开；在其他设备上，该 ID 就是它的密码。粘贴接收方的 ID 可使其只能由对方打开。留空则只需要 SUL VPN 应用。",
+          "openPasswordHint": "SUL VPN 仅凭此密码才能打开。留空则只需要 SUL VPN 应用。",
           "deviceId": "设备 ID（HWID）",
           "shareText": "发送文本",
           "shareTextHint": "直接发送文本本身到即时通讯或短信",
@@ -958,7 +958,7 @@
         "enableAnalyticsMsg": "从您的设备发送分析数据和崩溃报告，帮助改进应用",
         "dynamicNotification": "在通知中显示速度",
         "externalControl": "允许其他应用控制",
-        "externalControlMsg": "快捷方式、Tasker 和其他应用可以连接和断开 VPN。关闭后，它们只会打开 Hiddify。",
+        "externalControlMsg": "快捷方式、Tasker 和其他应用可以连接和断开 VPN。关闭后，它们只会打开 SUL VPN。",
         "hapticFeedback": "触觉反馈",
         "alwaysOnVpn": "始终开启 VPN",
         "actionAtClosing": "关闭窗口时",
@@ -1391,9 +1391,9 @@
           "sni": "SNI 欺骗（实验性）",
           "off": "关闭",
           "method": "SNI 欺骗方法",
-          "needsAdmin": "需要管理员（root）权限。连接时 Hiddify 会请求权限，除非你选择不使用它连接；没有权限时 SNI 欺骗保持关闭。",
-          "needsRoot": "需要 root 权限，而 Hiddify 在此设备上没有该权限：SNI 欺骗保持关闭。",
-          "needsVpnMode": "需要 root 权限，而 Hiddify 仅在 VPN 模式下拥有该权限：在代理模式下 SNI 欺骗保持关闭。",
+          "needsAdmin": "需要管理员（root）权限。连接时 SUL VPN 会请求权限，除非你选择不使用它连接；没有权限时 SNI 欺骗保持关闭。",
+          "needsRoot": "需要 root 权限，而 SUL VPN 在此设备上没有该权限：SNI 欺骗保持关闭。",
+          "needsVpnMode": "需要 root 权限，而 SUL VPN 仅在 VPN 模式下拥有该权限：在代理模式下 SNI 欺骗保持关闭。",
           "ttl": "SNI 欺骗 TTL",
           "ttlDefault": "默认（8）",
           "fakeTtlInfo": "fake-ttl 不需要 root 权限。伪造包会以较小的 TTL 发送，因此永远不会到达服务器：请把 TTL 设置得低于到服务器的跳数。如果连接失败，请把它调低。",
@@ -1692,7 +1692,7 @@
         "disconnectedMsg": "此测试检查你连接时网站能了解到你的哪些信息。",
         "waiting": "正在等待连接…",
         "noTestPort": "测试无法访问此连接",
-        "noTestPortMsg": "Android 会把 Hiddify 自身留在 VPN 之外，因此测试会经过连接的一个私有端口，而它没有打开。请重新连接后再测试。"
+        "noTestPortMsg": "Android 会把 SUL VPN 自身留在 VPN 之外，因此测试会经过连接的一个私有端口，而它没有打开。请重新连接后再测试。"
       },
       "route": {
         "you": "你",
@@ -1737,7 +1737,7 @@
         "leakTipProxy": "在代理模式下，未设置为使用代理的应用会自己解析域名。VPN 模式会让每个应用的 DNS 都经过代理。",
         "leakTipVpn": "域名在代理之外解析。请把远程 DNS 设置为公共服务器，例如 1.1.1.1。",
         "notAnswered": "应答的不是你的 DNS 服务器",
-        "notAnsweredTip": "你的代理没有收到 ${server} 的应答，因此 Hiddify 询问了备用 DNS 服务器。你的查询仍然经过代理。请检查地址，或选择其他 DNS 服务器。",
+        "notAnsweredTip": "你的代理没有收到 ${server} 的应答，因此 SUL VPN 询问了备用 DNS 服务器。你的查询仍然经过代理。请检查地址，或选择其他 DNS 服务器。",
         "yourServer": "你的 DNS 服务器",
         "answered": "通过你的代理应答你的查询",
         "notAnsweredShort": "未应答：由备用服务器应答",
@@ -1832,7 +1832,7 @@
         "open": "在种子应用中打开",
         "port": "端口 ${port}",
         "unsureTip": "如果 ${org} 是你的网络服务商，那么你的种子客户端绕过了代理。",
-        "leakTip": "你的种子客户端绕过了代理。请使用 VPN 模式，或把客户端的代理设置为 Hiddify 的本地代理。",
+        "leakTip": "你的种子客户端绕过了代理。请使用 VPN 模式，或把客户端的代理设置为 SUL VPN 的本地代理。",
         "noAnswer": "ipleak.net 没有应答。正在重试…"
       },
       "services": {
@@ -1853,7 +1853,7 @@
         "test": "在 ipleak.net 进行完整检查"
       },
       "copied": "已复制",
-      "privacy": "此测试会询问 ipleak.net、bash.ws、ip.sb 以及 Google 和 Cloudflare 的 STUN 服务器。不会向 Hiddify 发送任何内容。"
+      "privacy": "此测试会询问 ipleak.net、bash.ws、ip.sb 以及 Google 和 Cloudflare 的 STUN 服务器。不会向 SUL VPN 发送任何内容。"
     },
     "connections": {
       "title": "连接",
@@ -1916,7 +1916,7 @@
         "vpn": "在 VPN 模式下使用严格路由，因此每个应用都经过隧道。",
         "region": "你所在地区的网站也会经过代理，而不是绕过它。",
         "customRouting": "自定义路由已开启：你所在地区的网站以及路由规则设为直连的网站会绕过代理，看到你自己的 IP。",
-        "drop": "在 VPN 连接期间，以及 VPN 断开或 Hiddify 自行停止时，流量会被封锁，而不是直接发出。"
+        "drop": "在 VPN 连接期间，以及 VPN 断开或 SUL VPN 自行停止时，流量会被封锁，而不是直接发出。"
       },
       "options": "选项",
       "firewall": "防火墙封锁",
@@ -1943,12 +1943,12 @@
       "quick": "在快速设置中显示",
       "quickSubtitle": "断网保护开启期间，始终显示在那里。",
       "alwaysOn": "始终开启的 VPN",
-      "alwaysOnSubtitle": "同时请在 Android 设置中开启“在没有 VPN 的情况下屏蔽连接”，这样即使 Hiddify 未运行，流量也保持被封锁。",
+      "alwaysOnSubtitle": "同时请在 Android 设置中开启“在没有 VPN 的情况下屏蔽连接”，这样即使 SUL VPN 未运行，流量也保持被封锁。",
       "leakTest": "检查是否存在泄漏",
       "leakTestSubtitle": "看看网站能了解到你的哪些信息",
       "warning": {
         "title": "开启断网保护？",
-        "intro": "Hiddify 会让每一个字节都留在 VPN 之内。这也意味着：",
+        "intro": "SUL VPN 会让每一个字节都留在 VPN 之内。这也意味着：",
         "noInternet": "如果 VPN 断开或无法连接，在它重新连上或你关闭断网保护之前，你将无法上网。",
         "vpnMode": "必须使用 VPN 模式，且在开启期间无法更改。",
         "admin": "在这台电脑上，它会以管理员权限运行，以保持防火墙规则生效。",
@@ -1961,7 +1961,7 @@
       "bySystemSubtitle": "Apple 的 VPN 会把所有流量送入隧道，并在隧道断开时予以封锁。无需防火墙规则或管理员权限。",
       "releaseFailed": {
         "title": "防火墙仍然开启",
-        "msg": "Hiddify 无法移除断网保护的防火墙，因此你的网络可能仍被封锁。Hiddify 会在后台继续尝试。要现在重试吗？",
+        "msg": "SUL VPN 无法移除断网保护的防火墙，因此你的网络可能仍被封锁。SUL VPN 会在后台继续尝试。要现在重试吗？",
         "retry": "重试"
       }
     }
@@ -2046,7 +2046,7 @@
       "updateNow": "立即更新",
       "downloading": "正在下载…",
       "installing": "正在启动安装程序…",
-      "allowInstall": "请在打开的设置中允许 Hiddify 安装应用,然后重试。",
+      "allowInstall": "请在打开的设置中允许 SUL VPN 安装应用,然后重试。",
       "ready": "更新已下载，可以安装。",
       "install": "安装",
       "failed": "无法安装更新。",
@@ -2082,7 +2082,7 @@
       },
       "addProfileFromFilesWarning": {
         "title": "从文件添加配置文件？",
-        "message": "这些文件是通过 Hiddify 打开的：\n${names}\n要将它们添加为配置文件吗？"
+        "message": "这些文件是通过 SUL VPN 打开的：\n${names}\n要将它们添加为配置文件吗？"
       },
       "importRouteRuleByDeepLinkWarning": {
         "title": "导入路由规则？",
@@ -2099,7 +2099,7 @@
         "someApps": "浏览器和大多数应用",
         "switched": "已切换到系统代理模式。您可以在设置中更改。",
         "waitingTitle": "正在等待管理员权限",
-        "waitingMsg": "Hiddify 正在等待你允许 VPN 模式。",
+        "waitingMsg": "SUL VPN 正在等待你允许 VPN 模式。",
         "waitingWhere": "在打开的窗口中：",
         "waitingWindows": "点击“是”。",
         "waitingMac": "输入您的 Mac 密码并确认。",
@@ -2116,22 +2116,22 @@
         "helpProsTitle": "优点",
         "helpConsTitle": "注意事项",
         "helpVpn": {
-          "what": "Hiddify 会在您的电脑上添加一个虚拟网络，所有应用的网络流量都会自动经过它：浏览器、Telegram、游戏、更新程序等。无需在每个应用中单独设置。",
+          "what": "SUL VPN 会在您的电脑上添加一个虚拟网络，所有应用的网络流量都会自动经过它：浏览器、Telegram、游戏、更新程序等。无需在每个应用中单独设置。",
           "pros": [
-            "所有应用都经过 Hiddify，无需在每个应用中设置。",
+            "所有应用都经过 SUL VPN，无需在每个应用中设置。",
             "忽略代理设置的应用，如 Telegram 和游戏，也能正常使用。",
-            "域名解析 (DNS) 也经过 Hiddify，因此通过这种方式被封锁的网站也能打开。"
+            "域名解析 (DNS) 也经过 SUL VPN，因此通过这种方式被封锁的网站也能打开。"
           ],
           "cons": [
-            "第一次使用时，电脑会请求管理员权限，用于安装 Hiddify 后台服务。之后连接时不再询问。",
+            "第一次使用时，电脑会请求管理员权限，用于安装 SUL VPN 后台服务。之后连接时不再询问。",
             "使用期间请关闭其他 VPN 应用：两个同时运行会互相干扰。"
           ]
         },
         "helpSystemProxy": {
-          "what": "Hiddify 会更改电脑的代理设置。遵循该设置的应用，如网页浏览器，会通过 Hiddify 发送流量；其余应用则直接连接，就像 Hiddify 没有开启一样。",
+          "what": "SUL VPN 会更改电脑的代理设置。遵循该设置的应用，如网页浏览器，会通过 SUL VPN 发送流量；其余应用则直接连接，就像 SUL VPN 没有开启一样。",
           "pros": [
             "无需管理员权限。",
-            "开启和关闭都很快，断开连接时 Hiddify 会还原该设置。",
+            "开启和关闭都很快，断开连接时 SUL VPN 会还原该设置。",
             "可与电脑上的其他网络工具共存。"
           ],
           "cons": [
@@ -2143,9 +2143,9 @@
         "routerCovers": "这台电脑以及以它为网关的设备",
         "useRouter": "使用路由器模式",
         "helpRouter": {
-          "what": "适用于整个网络的 VPN 模式：Hiddify 还会转发以这台电脑为网关的手机、电视和电脑的流量，它们无需任何设置。",
+          "what": "适用于整个网络的 VPN 模式：SUL VPN 还会转发以这台电脑为网关的手机、电视和电脑的流量，它们无需任何设置。",
           "pros": [
-            "这台电脑后面的每台设备都会经过 Hiddify。",
+            "这台电脑后面的每台设备都会经过 SUL VPN。",
             "使用 nftables，速度快，并且对忽略代理的应用同样有效。"
           ],
           "cons": [
@@ -2356,16 +2356,16 @@
       "scrubSecrets": "正在移除 IP、域名和密钥",
       "encryptingLogs": "正在加密日志",
       "notEncrypted": "日志未加密",
-      "title": "Hiddify 上次崩溃了",
+      "title": "SUL VPN 上次崩溃了",
       "msg": "发送报告，帮我们修复问题。日志会一并附上。",
-      "closedByDeviceTitle": "设备关闭了 Hiddify",
-      "closedByDeviceMsg": "VPN 已停止，但这并非应用崩溃。要使其保持开启，请为 Hiddify 关闭省电限制；如果手机有自启动设置，请允许自启动。",
+      "closedByDeviceTitle": "设备关闭了 SUL VPN",
+      "closedByDeviceMsg": "VPN 已停止，但这并非应用崩溃。要使其保持开启，请为 SUL VPN 关闭省电限制；如果手机有自启动设置，请允许自启动。",
       "closedByDeviceSteps": {
         "msg": "VPN 也已停止。这并非应用崩溃。要帮助它保持开启：",
         "recents": "保留在最近任务中",
-        "recentsMsg": "不要划掉 Hiddify，或在那里将其锁定。",
+        "recentsMsg": "不要划掉 SUL VPN，或在那里将其锁定。",
         "battery": "电池",
-        "batteryMsg": "让 Hiddify 不受限制地运行。",
+        "batteryMsg": "让 SUL VPN 不受限制地运行。",
         "batteryButton": "关闭优化",
         "autostart": "自启动",
         "autostartMsg": "如果手机有此设置，请允许。",
@@ -2373,16 +2373,16 @@
         "sendReport": "发送报告",
         "dontShowAgain": "不再显示"
       },
-      "sendHiddify": "发送给 Hiddify",
+      "sendHiddify": "发送给 SUL VPN",
       "sendHiddifyMsg": "应用会自行上传报告",
       "sent": "报告已发送。谢谢！",
       "sendFailed": "无法发送报告。请改用邮件或 Telegram。",
-      "subject": "Hiddify 崩溃报告",
+      "subject": "SUL VPN 崩溃报告",
       "problemTitle": "报告问题",
       "problemMsg": "告诉我们哪里出了问题。日志会一并附上。",
       "description": "发生了什么？（可选）",
       "descriptionHint": "你做了什么、期望什么、实际看到了什么",
-      "problemSubject": "Hiddify 问题报告",
+      "problemSubject": "SUL VPN 问题报告",
       "back": "返回",
       "chooseHow": "你想怎么发送？",
       "steps": {
@@ -2405,8 +2405,8 @@
         "openGithubMsg": "登录 GitHub。你的描述、平台、版本和系统信息已填好。",
         "openGithubButton": "打开 GitHub",
         "dropInIssue": "附上报告并点击 Create",
-        "telegramPrivate": "私密：只有 Hiddify 支持团队能看到报告。",
-        "emailPrivate": "私密：只有 Hiddify 团队会阅读报告。",
+        "telegramPrivate": "私密：只有 SUL VPN 支持团队能看到报告。",
+        "emailPrivate": "私密：只有 SUL VPN 团队会阅读报告。",
         "attachInChat": "在机器人聊天中附上报告并发送",
         "attachHow": "把文件拖进来，或使用回形针",
         "dropInIssueHow": "把文件拖到 Additional Context，或点按该框下方的栏",
@@ -2420,7 +2420,7 @@
         "step1Msg": "之后会自动关闭",
         "step2": "重新连接并让问题再次出现",
         "step2Msg": "完全照出问题时的操作再做一遍",
-        "step2Connected": "Hiddify 会自动重新连接以开始记录。现在重复之前出问题的操作。",
+        "step2Connected": "SUL VPN 会自动重新连接以开始记录。现在重复之前出问题的操作。",
         "step3": "回到这里发送报告",
         "step3Msg": "再次打开“报告问题”，描述你看到的情况",
         "privacy": "任何内容离开你的设备前，IP、域名和密钥都会被移除。$minutes 分钟后日志恢复正常。",
@@ -2511,7 +2511,7 @@
         "打开应用的代理设置",
         "选择 SOCKS5 或 HTTP",
         "填写下方的值 · 点按即可复制",
-        "保持 Hiddify 连接"
+        "保持 SUL VPN 连接"
       ],
       "hint": "代理模式 · 使用说明",
       "setPassword": "设置密码",
@@ -2532,21 +2532,21 @@
     },
     "dbNewerThanApp": {
       "title": "已保存的数据来自更新的版本",
-      "msg": "您的配置文件和设置是由更新版本的 Hiddify 保存的，此旧版本无法读取。请安装最新版本以保留它们，或删除它们以使用此版本。",
+      "msg": "您的配置文件和设置是由更新版本的 SUL VPN 保存的，此旧版本无法读取。请安装最新版本以保留它们，或删除它们以使用此版本。",
       "deleteData": "清除数据",
       "deleteConfirm": "已保存的数据将被清除。您的订阅和本地配置文件会尽可能重新添加；更新版本保存的其他内容将会丢失。",
       "downloadLatest": "下载最新版本"
     },
     "dbBroken": {
       "title": "无法打开已保存的数据",
-      "msg": "Hiddify 无法打开已保存的配置文件。请清除已保存的数据后重新开始：您的订阅和本地配置文件会尽可能重新添加，设置会保留。",
+      "msg": "SUL VPN 无法打开已保存的配置文件。请清除已保存的数据后重新开始：您的订阅和本地配置文件会尽可能重新添加，设置会保留。",
       "wipeData": "清除数据",
-      "wipeConfirm": "已保存的数据将被清除，Hiddify 会重新开始。仍可读取的配置文件会重新添加；其余的无法恢复。",
+      "wipeConfirm": "已保存的数据将被清除，SUL VPN 会重新开始。仍可读取的配置文件会重新添加；其余的无法恢复。",
       "copyError": "复制错误"
     },
     "telegramChannel": {
-      "title": "加入 Hiddify Telegram 频道",
-      "msg": "关注 Hiddify 官方频道，获取新闻、新版本和保持连接的技巧。",
+      "title": "加入 SUL VPN Telegram 频道",
+      "msg": "关注 SUL VPN 官方频道，获取新闻、新版本和保持连接的技巧。",
       "join": "加入频道"
     }
   },
@@ -2579,11 +2579,11 @@
     "errorDetails": "错误详情",
     "reconnect": "重新连接",
     "reconnectMsg": "正在重新连接以应用更改…",
-    "linkConnectAsk": "有链接请求 Hiddify 连接。要现在连接吗？",
-    "linkDisconnectAsk": "有链接请求 Hiddify 断开连接。要现在断开吗？",
+    "linkConnectAsk": "有链接请求 SUL VPN 连接。要现在连接吗？",
+    "linkDisconnectAsk": "有链接请求 SUL VPN 断开连接。要现在断开吗？",
     "forwarding": {
       "title": "Windows 的 IP 转发阻断了 VPN",
-      "message": "“${adapter}”已开启 IP 转发。关闭后，该网卡上的移动热点和 Internet 共享会停止。断开连接时，Hiddify 会重新开启它。",
+      "message": "“${adapter}”已开启 IP 转发。关闭后，该网卡上的移动热点和 Internet 共享会停止。断开连接时，SUL VPN 会重新开启它。",
       "turnOff": "关闭",
       "failed": "无法关闭 IP 转发。请在 Windows 设置中关闭移动热点，然后重试。"
     },
@@ -2638,11 +2638,11 @@
         },
         "unreadable": {
           "title": "订阅中未找到服务器",
-          "why": "Hiddify 无法从收到的内容中读取任何服务器。"
+          "why": "SUL VPN 无法从收到的内容中读取任何服务器。"
         },
         "tips": [
           "向你的 VPN 服务商重新获取链接并完整复制",
-          "该链接可能是为其他应用制作的：请向你的 VPN 服务商索取可在 Hiddify 中使用的链接"
+          "该链接可能是为其他应用制作的：请向你的 VPN 服务商索取可在 SUL VPN 中使用的链接"
         ],
         "received": "收到的内容",
         "headers": "响应头",

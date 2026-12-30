@@ -1,10 +1,9 @@
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/localization/translations.dart';
+import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
-import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/features/kill_switch/widget/kill_switch_page.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
@@ -187,12 +186,6 @@ class SettingsPage extends HookConsumerWidget {
             icon: Icons.content_cut_rounded,
             namedLocation: context.namedLocation('tlsTricks'),
           ),
-          SettingsSection(
-            title: t.pages.settings.advanced.title,
-            icon: Icons.construction_rounded,
-            subtitle: Text(t.pages.settings.advanced.subtitle),
-            namedLocation: context.namedLocation('advanced'),
-          ),
           if ((PlatformUtils.isIOS || PlatformUtils.isMacOS) &&
               ref.watch(hiddifyCoreServiceProvider).core.hasVpnProfile)
             Material(
@@ -211,18 +204,6 @@ class SettingsPage extends HookConsumerWidget {
                 },
               ),
             ),
-          if (Breakpoint(context).isMobile()) ...[
-            SettingsSection(
-              title: t.pages.logs.title,
-              icon: Icons.description_rounded,
-              namedLocation: context.namedLocation('logs'),
-            ),
-            SettingsSection(
-              title: t.pages.about.title,
-              icon: Icons.info_rounded,
-              namedLocation: context.namedLocation('about'),
-            ),
-          ],
         ],
       ),
     );

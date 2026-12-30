@@ -22,7 +22,7 @@ void main() {
     addTearDown(container.dispose);
     await container.read(sharedPreferencesProvider.future);
     // the app always listens to it
-    await container.listen(activeProfileProvider.future, (_, _) {}).read();
+    container.listen(activeProfileProvider.future, (_, _) {}).read();
     return container;
   }
 

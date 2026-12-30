@@ -3,8 +3,8 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/app_info/app_info_provider.dart';
 import 'package:hiddify/core/localization/translations.dart';
-import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
+import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/home/widget/connection_button.dart';
 import 'package:hiddify/features/home/widget/forwarding_card.dart';
@@ -14,7 +14,6 @@ import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/profile/widget/profile_tile.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_card.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_delay_indicator.dart';
-import 'package:hiddify/gen/assets.gen.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sliver_tools/sliver_tools.dart';
@@ -52,18 +51,6 @@ class HomePage extends HookConsumerWidget {
           //     material: (context, platform) => MaterialIconButtonData(
           //           tooltip: t.profile.add.buttonText,
           //         )),
-          // wider than a phone, the side menu has it
-          if (ref.watch(serviceRunningProvider) && (ref.watch(isMobileBreakpointProvider) ?? true))
-            IconButton(
-              tooltip: t.pages.connections.title,
-              icon: const Icon(Icons.swap_vert_rounded),
-              onPressed: () => context.goNamed('connections'),
-            ),
-          IconButton(
-            tooltip: t.pages.leakTest.title,
-            icon: const Icon(Icons.water_drop_outlined),
-            onPressed: () => context.goNamed('leakTest'),
-          ),
           Semantics(
             key: const ValueKey("profile_add_button"),
             label: t.pages.profiles.add,
@@ -250,11 +237,7 @@ class HomeTitle extends ConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     return Row(
       children: [
-        // Both sides: bootstrap precaches the SVG (#2800), but when that fails or times out it is
-        // decoded after the first frame, and until then flutter_svg lays out an empty box of the
-        // given size. With the height alone that box had no width, so the title moved right when
-        // the logo arrived (#2789).
-        Assets.images.logo.svg(width: 24, height: 24),
+        Image.asset('assets/branding/prepared/flutter/ui-mark-512.png', width: 24, height: 24),
         const Gap(8),
         Text.rich(
           TextSpan(

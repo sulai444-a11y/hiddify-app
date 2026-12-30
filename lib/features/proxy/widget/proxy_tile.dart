@@ -17,7 +17,6 @@ import 'package:hiddify/features/proxy/widget/insecure_proxy.dart';
 import 'package:hiddify/features/proxy/widget/proxy_type_label.dart';
 import 'package:hiddify/features/proxy/widget/server_upgrade.dart';
 import 'package:hiddify/features/proxy/widget/upload_speed.dart';
-import 'package:hiddify/gen/assets.gen.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 import 'package:hiddify/utils/custom_loggers.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -510,7 +509,7 @@ class _PinBadge extends StatelessWidget {
   }
 }
 
-/// The Hiddify logo as the signal: its three columns light like a phone's three bars.
+/// The SUL VPN mark dims with the signal quality.
 class _Logo extends StatelessWidget {
   const _Logo(this.colors);
   final List<Color> colors;
@@ -519,8 +518,7 @@ class _Logo extends StatelessWidget {
   factory _Logo.lit(Color color, {required int bars}) =>
       _Logo([for (var b = 0; b < 3; b++) if (b < bars) color else color.withValues(alpha: .25)]);
 
-  /// Waiting: the columns light up in turn, then dim in turn. Their size never changes. A slow
-  /// loop: a page of rows waiting for their first ping should read as calm, not busy.
+  /// Waiting: the mark fades in and out with the same slow, calm loop as before.
   static Widget loading(Color color) => _Looping(
     period: const Duration(milliseconds: 2800),
     builder: (v) {
@@ -536,38 +534,20 @@ class _Logo extends StatelessWidget {
 
   static const size = 13.0;
 
-  // where the logo's columns split, as parts of its width (assets/images/logo.svg, 64 wide)
-  static const _cuts = [0.0, 17.6 / 64, 45.6 / 64, 1.0];
-
   @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: size,
-    child: Stack(
-      children: [
-        for (var b = 0; b < 3; b++)
-          ClipRect(
-            clipper: _ColumnClip(_cuts[b], _cuts[b + 1]),
-            child: Assets.images.logo.svg(
-              width: size,
-              height: size,
-              colorFilter: ColorFilter.mode(colors[b], BlendMode.srcIn),
-            ),
-          ),
-      ],
-    ),
-  );
-}
-
-class _ColumnClip extends CustomClipper<Rect> {
-  const _ColumnClip(this.from, this.to);
-  final double from;
-  final double to;
-
-  @override
-  Rect getClip(Size size) => Rect.fromLTRB(size.width * from, 0, size.width * to, size.height);
-
-  @override
-  bool shouldReclip(_ColumnClip old) => old.from != from || old.to != to;
+  Widget build(BuildContext context) {
+    final opacity = colors.fold<double>(0, (total, color) => total + color.a) / colors.length;
+    return SizedBox.square(
+      dimension: size,
+      child: Opacity(
+        opacity: opacity,
+        child: Image.asset(
+          'assets/branding/prepared/flutter/ui-mark-512.png',
+          fit: BoxFit.contain,
+        ),
+      ),
+    );
+  }
 }
 
 /// Searching: a magnifier circling slowly.

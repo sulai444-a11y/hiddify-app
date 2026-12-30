@@ -128,6 +128,7 @@ dependencies:
   dbus: ^0.7.15
   home_widget: ^0.11.0
 
+  material_color_utilities: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -172,6 +173,8 @@ flutter:
     # - assets/core/geoip.db
     # - assets/core/geosite.db
     - assets/images/logo.svg
+    - assets/branding/prepared/flutter/ui-mark-512.png
+    - assets/branding/prepared/flutter/phone-import-128.png
     # Iran's lion and sun flag, which world_flags doesn't have
     - assets/images/ir_shir.svg
     # provider and support-link logos (Simple Icons SVGs; Azure, AWS, Oracle from its v10)
@@ -232,12 +235,12 @@ flutter_gen:
 flutter_native_splash:
   color: "#FBF8FF"
   color_dark: "#121318"
-  image: assets/images/source/ic_launcher_splash.png
+  image: assets/branding/prepared/splash/classic-324.png
   android_gravity: center
   android_12:
     color: "#FBF8FF"
     color_dark: "#121318"
-    image: assets/images/source/ic_launcher_foreground.png
+    image: assets/branding/prepared/splash/android12-icon-432.png
 
 ffigen:
   name: "HiddifyCoreNativeLibrary"

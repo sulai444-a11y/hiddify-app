@@ -5,6 +5,7 @@ import 'package:hiddify/features/profile/add/phone_import/phone_import_server.da
 import 'package:hiddify/features/profile/add/phone_import/send_to_tv.dart';
 
 const _step = (title: 't', body: 'b');
+const _logoDataUri = 'data:image/png;base64,AA==';
 const PhoneImportPageText _text = (
   lang: 'en',
   rtl: false,
@@ -62,7 +63,10 @@ void main() {
 
   group('sendLinkToTv', () {
     late PhoneImportServer server;
-    setUp(() async => server = await PhoneImportServer.start(InternetAddress.loopbackIPv4, _text));
+    setUp(
+      () async =>
+          server = await PhoneImportServer.start(InternetAddress.loopbackIPv4, _text, logoDataUri: _logoDataUri),
+    );
     tearDown(() => server.close());
 
     test('the TV receives the link', () async {
@@ -92,7 +96,7 @@ void main() {
       final url = server.url;
       await server.close();
       expect(await sendLinkToTv(url.toString(), 'x'), SendToTvResult.unreachable);
-      server = await PhoneImportServer.start(InternetAddress.loopbackIPv4, _text);
+      server = await PhoneImportServer.start(InternetAddress.loopbackIPv4, _text, logoDataUri: _logoDataUri);
     });
   });
 }

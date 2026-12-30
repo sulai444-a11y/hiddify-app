@@ -18,6 +18,9 @@ the sing-box config from it. App-only preferences (window, language, intro, …)
 | `lib/core/preferences/general_preferences.dart` | `Preferences`: the app's own preferences, not sent to the core |
 | `lib/core/utils/preferences_utils.dart` | `PreferencesNotifier.create`, `PreferencesEntry` (key, default, validator) |
 
+The simplified settings screen no longer links to Logs, About, or Advanced. Their routes and screen
+implementations remain available in the app; the FilterNet entry is hidden within Advanced.
+
 ## From preferences to the core
 
 1. Each setting is a `PreferencesNotifier` in `ConfigOptions`, stored in SharedPreferences under its

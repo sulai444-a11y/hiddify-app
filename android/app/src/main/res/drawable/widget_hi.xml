@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The Hi mark of the app's connect button (assets/images/logo.svg), white: the widget tints it
-     with the connection's color. -->
+<!-- White brand mark; the widget tints it with the connection's color. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"

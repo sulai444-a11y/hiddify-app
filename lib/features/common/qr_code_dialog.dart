@@ -18,7 +18,6 @@ import 'package:hiddify/features/profile/data/subscription_identity.dart';
 import 'package:hiddify/features/profile/model/profile_protection.dart';
 import 'package:hiddify/features/profile/protection/stealth_share.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
-import 'package:hiddify/gen/assets.gen.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service_provider.dart';
 import 'package:hiddify/singbox/model/singbox_config_enum.dart';
 import 'package:hiddify/utils/platform_utils.dart';
@@ -1766,7 +1765,7 @@ class _QrCode extends HookConsumerWidget {
                 borderRadius: BorderRadius.circular(logoSize * 0.3),
                 border: Border.all(color: Colors.white, width: 3),
               ),
-              child: Assets.images.logo.svg(colorFilter: ColorFilter.mode(colors.onPrimary, BlendMode.srcIn)),
+              child: Image.asset('assets/branding/prepared/flutter/ui-mark-512.png'),
             ),
         ],
       ),

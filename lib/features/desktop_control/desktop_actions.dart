@@ -124,7 +124,7 @@ enum TerminalShell { posix, powershell, cmd }
 /// Percent-encodes [s] for the user-info part of a URL. [Uri.encodeComponent] leaves `! ' ( ) * ~`, which a shell
 /// reads as syntax, so they are encoded too: what is left is safe unquoted in POSIX shells, PowerShell and cmd.
 String _encodeSecret(String s) => Uri.encodeComponent(s).replaceAllMapped(
-  RegExp(r"[!'()*~]"),
+  RegExp("[!'()*~]"),
   (m) => '%${m[0]!.codeUnitAt(0).toRadixString(16).toUpperCase()}',
 );
 

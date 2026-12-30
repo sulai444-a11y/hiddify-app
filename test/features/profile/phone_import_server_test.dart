@@ -21,13 +21,14 @@ const _text = (
   empty: 'Paste a link first',
   footer: 'Local only',
 );
+const _logoDataUri = 'data:image/png;base64,AA==';
 
 void main() {
   late PhoneImportServer server;
   late HttpClient client;
 
   setUp(() async {
-    server = await PhoneImportServer.start(InternetAddress.loopbackIPv4, _text);
+    server = await PhoneImportServer.start(InternetAddress.loopbackIPv4, _text, logoDataUri: _logoDataUri);
     client = HttpClient()..autoUncompress = false;
   });
 
@@ -52,7 +53,7 @@ void main() {
   test('the address carries a 6 digit code, new on each start', () async {
     final codes = {server.url.path};
     for (var i = 0; i < 3; i++) {
-      final other = await PhoneImportServer.start(InternetAddress.loopbackIPv4, _text);
+      final other = await PhoneImportServer.start(InternetAddress.loopbackIPv4, _text, logoDataUri: _logoDataUri);
       codes.add(other.url.path);
       await other.close();
     }
@@ -81,8 +82,12 @@ void main() {
     expect(page.statusCode, HttpStatus.ok);
     final html = await utf8.decodeStream(page);
     expect(html, contains('Send &lt;to&gt; TV'));
+    expect(html, contains('SUL VPN'));
+    expect(html, contains('data:image&#47;png;base64,'));
+    expect(html, isNot(contains('Hiddify')));
     expect(html, isNot(contains('<script')));
     expect(page.headers.value('content-security-policy'), contains("default-src 'none'"));
+    expect(page.headers.value('content-security-policy'), contains('img-src data:'));
     expect(page.headers.value('cache-control'), 'no-store');
 
     final root = server.url.replace(path: '/');

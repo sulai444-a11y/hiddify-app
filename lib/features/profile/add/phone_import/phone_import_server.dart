@@ -30,7 +30,7 @@ class PhoneEntry {
 /// [maxText] bytes is refused. The page needs no script. What the phone sends is only offered to
 /// the TV user, never imported by itself.
 class PhoneImportServer {
-  PhoneImportServer._(this._server, this._token, this._text);
+  PhoneImportServer._(this._server, this._token, this._text, this._logoDataUri);
 
   static const tokenLength = 6;
 
@@ -45,17 +45,18 @@ class PhoneImportServer {
   final HttpServer _server;
   final String _token;
   final PhoneImportPageText _text;
+  final String _logoDataUri;
   final _entries = StreamController<PhoneEntry>.broadcast();
   final _locked = Completer<void>();
   var _misses = 0;
   var _pending = 0;
 
   /// Starts serving on [address], which must be this device's address on the local network.
-  static Future<PhoneImportServer> start(InternetAddress address, PhoneImportPageText text) async {
+  static Future<PhoneImportServer> start(InternetAddress address, PhoneImportPageText text, {required String logoDataUri}) async {
     final server = await HttpServer.bind(address, 0);
     server.autoCompress = false;
     server.idleTimeout = const Duration(seconds: 30);
-    final import = PhoneImportServer._(server, _newToken(), text);
+    final import = PhoneImportServer._(server, _newToken(), text, logoDataUri);
     server.listen(import._handle, onError: (_) {});
     return import;
   }
@@ -161,7 +162,7 @@ class PhoneImportServer {
     response.statusCode = status;
     response.headers.contentType = ContentType.html;
     _secure(response);
-    response.write(phoneImportPage(_text, action: '/$_token', maxText: maxText, sent: sent, error: error));
+    response.write(phoneImportPage(_text, action: '/$_token', logoDataUri: _logoDataUri, maxText: maxText, sent: sent, error: error));
     await response.close();
   }
 
@@ -178,7 +179,7 @@ class PhoneImportServer {
       ..set(HttpHeaders.cacheControlHeader, 'no-store')
       ..set(
         'Content-Security-Policy',
-        "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
+        "default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
       )
       ..set('X-Content-Type-Options', 'nosniff')
       ..set('X-Frame-Options', 'DENY')

@@ -43,7 +43,7 @@ void main() {
       loader.addFont(rootBundle.load('assets/fonts/Hiddify-$style.ttf'));
     }
     await tester.runAsync(loader.load);
-    final text = pingText((await tester.runAsync(() => AppLocale.fa.build()))!, 140);
+    final text = pingText(await tester.runAsync(() => AppLocale.fa.build()), 140);
 
     double numberWidth(String number) {
       final [before, after] = text.split('140');

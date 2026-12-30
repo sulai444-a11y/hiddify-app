@@ -16,7 +16,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 /// Holds every update until [finish] is called, and counts them.
 class _Repo implements ProfileRepository {
   final pending = Completer<Either<ProfileFailure, Unit>>();
-  var updates = 0;
+  int updates = 0;
 
   void finish(Either<ProfileFailure, Unit> result) => pending.complete(result);
 
