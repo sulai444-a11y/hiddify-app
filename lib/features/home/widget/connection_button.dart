@@ -20,6 +20,9 @@ import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/home/widget/eclipse_button_painter.dart';
 import 'package:hiddify/features/home/widget/key_hold.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
+import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
+import 'package:hiddify/features/profile/model/profile_entity.dart';
+import 'package:hiddify/features/profile/add/model/free_profiles_model.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_notifier.dart';
 import 'package:hiddify/features/proxy/model/connection_health.dart';
 import 'package:hiddify/features/proxy/model/proxy_entity.dart';
@@ -214,9 +217,58 @@ class ConnectionButton extends HookConsumerWidget {
   Future<void> _connect(WidgetRef ref) async {
     final dialogs = ref.read(dialogNotifierProvider.notifier);
     if (ref.read(activeProfileProvider).value == null) {
-      await dialogs.showNoActiveProfile();
-      ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile();
-      return;
+      // A fresh install can start with a free WARP profile instead of asking the user
+      // to find and paste a subscription URL. Ask for the provider terms before importing it.
+      final List<FreeProfile> freeProfiles;
+      try {
+        freeProfiles = await ref.read(freeProfilesNotifierProvider.future);
+      } catch (_) {
+        // A public profile list is optional: if the network is unavailable, keep the manual
+        // import path usable instead of leaving the Connect button with an uncaught error.
+        await dialogs.showNoActiveProfile();
+        ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile();
+        return;
+      }
+      FreeProfile? freeProfile;
+      for (final profile in freeProfiles) {
+        if (profile.tags.en.any((tag) => tag.toLowerCase().contains('warp'))) {
+          freeProfile = profile;
+          break;
+        }
+      }
+      if (freeProfile == null) {
+        await dialogs.showNoActiveProfile();
+        ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile();
+        return;
+      }
+
+      final accepted = await dialogs.showFreeProfileConsent(
+        title: freeProfile.title.en,
+        consent: freeProfile.consent.en,
+      );
+      if (accepted != true) return;
+
+      await ref.read(addProfileNotifierProvider.notifier).addManual(
+        url: freeProfile.sublink,
+        userOverride: UserOverride(
+          name: freeProfile.title.en,
+          updateInterval: 12,
+          extraSecurity: freeProfile.neededFeatures?.contains('psiphon_over_proxies') == true
+              ? 'psiphon'
+              : freeProfile.neededFeatures?.contains('warp_over_proxies') == true
+                  ? 'warp'
+                  : null,
+          enableFragment: freeProfile.neededFeatures?.contains('fragment'),
+        ),
+      );
+      // The stream may already have emitted the initial null value before the import finished.
+      // Recreate it so its first value reflects the newly saved active profile.
+      ref.invalidate(activeProfileProvider);
+      final activeProfile = await ref.read(activeProfileProvider.future);
+      if (ref.read(addProfileNotifierProvider).hasError || activeProfile == null) {
+        ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile();
+        return;
+      }
     }
     if (await dialogs.showExperimentalFeatureNotice()) {
       await ref.read(connectionNotifierProvider.notifier).toggleConnection();
