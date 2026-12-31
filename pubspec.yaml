@@ -1,7 +1,7 @@
 name: hiddify
 description: SUL VPN 2 - multi-protocol VPN client based on Hiddify.
 publish_to: "none"
-version: 6.3.0+60301
+version: 6.3.0+60302
 environment:
   sdk: ^3.10.4
   # ! IMPORTANT !

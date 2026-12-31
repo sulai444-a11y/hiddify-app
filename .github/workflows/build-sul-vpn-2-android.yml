@@ -46,6 +46,12 @@ jobs:
       - name: Test connection health and recovery decisions
         run: flutter test test/features/proxy/connection_health_test.dart --reporter expanded
 
+      - name: Test AmneziaWG 3.1 parameter generator
+        run: flutter test test/features/profile/config_editor/awg_parameter_generator_test.dart --reporter expanded
+
+      - name: Test default server health interval
+        run: flutter test test/singbox/model/default_proxy_interval_test.dart --reporter expanded
+
       - name: Build and verify ARM64 and Universal APKs
         run: |
           set -euo pipefail
@@ -95,7 +101,8 @@ jobs:
 
             - Universal APK includes arm64-v8a, armeabi-v7a and x86_64.
             - SHA-256 checksum is included in SHA256SUMS.txt.
-            - Connection health regression tests run as part of this build.
+            - Connection health, AmneziaWG generator and default interval tests run as part of this build.
+            - Restored SUL branding and free-profile defaults.
           files: |
             out/SUL-VPN-2-universal.apk
             out/SHA256SUMS.txt

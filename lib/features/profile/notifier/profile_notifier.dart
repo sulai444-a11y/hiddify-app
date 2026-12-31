@@ -720,7 +720,8 @@ class UpdateProfileNotifier extends _$UpdateProfileNotifier with AppLogger {
 class FreeSwitchNotifier extends _$FreeSwitchNotifier {
   @override
   bool build() {
-    return false;
+    // Make built-in free profiles visible on a fresh install.
+    return true;
   }
 
   Future<void> onChange(bool value) async => state = value;
@@ -763,6 +764,6 @@ class FreeProfilesNotifier extends _$FreeProfilesNotifier with AppLogger {
 @riverpod
 Future<List<FreeProfile>> freeProfilesFilteredByRegion(Ref ref) async {
   final freeProfiles = await ref.watch(freeProfilesNotifierProvider.future);
-  final region = ref.watch(ConfigOptions.region);
-  return freeProfiles.where((e) => e.region.contains(region.name) || e.region.isEmpty).toList();
+  // Keep the public list available regardless of the app's preferred region.
+  return freeProfiles;
 }
