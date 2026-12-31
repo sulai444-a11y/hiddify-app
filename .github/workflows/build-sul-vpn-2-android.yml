@@ -7,7 +7,7 @@ on:
       - sul-vpn-2
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: sul-vpn-2-android
@@ -84,3 +84,22 @@ jobs:
           name: SUL-VPN-2-Android-ARM64-and-Universal
           path: out/
           retention-days: 14
+
+      - name: Publish GitHub Release with Universal APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v6.3.0-sulvpn2-build${{ github.run_number }}
+          name: SUL VPN 2 v6.3.0 (Build ${{ github.run_number }})
+          body: |
+            SUL VPN 2 Android release.
+
+            - Universal APK includes arm64-v8a, armeabi-v7a and x86_64.
+            - SHA-256 checksum is included in SHA256SUMS.txt.
+            - Connection health regression tests run as part of this build.
+          files: |
+            out/SUL-VPN-2-universal.apk
+            out/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
