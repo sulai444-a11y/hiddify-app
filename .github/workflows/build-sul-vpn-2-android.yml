@@ -1,4 +1,4 @@
-name: Build SUL VPN 2 Android ARM64
+name: Build SUL VPN 2 Android (ARM64 + Universal)
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: sul-vpn-2-android-arm64
+  group: sul-vpn-2-android
   cancel-in-progress: true
 
 jobs:
@@ -46,20 +46,41 @@ jobs:
       - name: Test connection health and recovery decisions
         run: flutter test test/features/proxy/connection_health_test.dart --reporter expanded
 
-      - name: Build release APKs
+      - name: Build and verify ARM64 and Universal APKs
         run: |
           set -euo pipefail
           make android-apk-release
           mkdir -p out
-          find build/app/outputs -type f -name '*arm64-v8a*.apk' -print
-          APK="$(find build/app/outputs -type f -name '*arm64-v8a*.apk' | head -n 1)"
-          test -n "$APK"
-          cp "$APK" out/SUL-VPN-2-arm64.apk
-          sha256sum out/SUL-VPN-2-arm64.apk | tee out/SHA256SUMS.txt
+          echo "Produced APKs:"
+          find build/app/outputs -type f -name '*.apk' -print
 
-      - name: Upload SUL VPN 2 APK
+          ARM64_APK="$(find build/app/outputs -type f -name '*arm64-v8a*.apk' | head -n 1)"
+          UNIVERSAL_APK="$(find build/app/outputs -type f -iname '*universal*.apk' | head -n 1)"
+          test -n "$ARM64_APK" || { echo "ARM64 split APK was not produced"; exit 1; }
+          test -n "$UNIVERSAL_APK" || { echo "Universal APK was not produced"; exit 1; }
+
+          # Verify the split contains ARM64 only.
+          unzip -Z1 "$ARM64_APK" | grep -q '^lib/arm64-v8a/'
+          if unzip -Z1 "$ARM64_APK" | grep -Eq '^lib/(armeabi-v7a|x86_64)/'; then
+            echo "ARM64 split unexpectedly contains another ABI"
+            exit 1
+          fi
+
+          # Verify the universal package contains all three Android ABIs configured in Gradle.
+          for ABI in arm64-v8a armeabi-v7a x86_64; do
+            unzip -Z1 "$UNIVERSAL_APK" | grep -q "^lib/$ABI/" || {
+              echo "Universal APK is missing ABI: $ABI"
+              exit 1
+            }
+          done
+
+          cp "$ARM64_APK" out/SUL-VPN-2-arm64.apk
+          cp "$UNIVERSAL_APK" out/SUL-VPN-2-universal.apk
+          (cd out && sha256sum SUL-VPN-2-arm64.apk SUL-VPN-2-universal.apk | tee SHA256SUMS.txt)
+
+      - name: Upload SUL VPN 2 APKs
         uses: actions/upload-artifact@v4
         with:
-          name: SUL-VPN-2-Android-ARM64
+          name: SUL-VPN-2-Android-ARM64-and-Universal
           path: out/
           retention-days: 14
