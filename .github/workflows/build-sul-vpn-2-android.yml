@@ -2,6 +2,9 @@ name: Build SUL VPN 2 Android ARM64
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - sul-vpn-2
 
 permissions:
   contents: read
@@ -39,6 +42,9 @@ jobs:
           platform: android-apk
           install-deps: true
           generated-code: false
+
+      - name: Test connection health and recovery decisions
+        run: flutter test test/features/proxy/connection_health_test.dart --reporter expanded
 
       - name: Build release APKs
         run: |
