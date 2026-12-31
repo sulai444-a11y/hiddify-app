@@ -100,6 +100,41 @@ void main() {
     expect(h.canSwitchToFastest, isTrue);
   });
 
+  test('a dead selected server is not offered a fallback when fastest also fails', () {
+    final h = ConnectionHealth.from(
+      const Connected(),
+      _list(pick: _proxy('mine', _timeout), fastest: _timeout),
+      ChainStatus.off,
+    );
+    expect(h.pick, HealthState.failed);
+    expect(h.fastestState, HealthState.failed);
+    expect(h.canSwitchToFastest, isFalse);
+    expect(h.degraded, isTrue);
+  });
+
+  test('a healthy manual selection is not replaced just because fastest is unavailable', () {
+    final h = ConnectionHealth.from(
+      const Connected(),
+      _list(pick: _proxy('mine', 75), fastest: _timeout),
+      ChainStatus.off,
+    );
+    expect(h.pick, HealthState.ok);
+    expect(h.fastestState, HealthState.failed);
+    expect(h.canSwitchToFastest, isFalse);
+    expect(h.degraded, isFalse);
+  });
+
+  test('no available proxies is a core failure, not a degraded live route', () {
+    final h = ConnectionHealth.from(
+      const NoAvailableProxies(),
+      _list(pick: _proxy('mine', _timeout)),
+      ChainStatus.off,
+    );
+    expect(h.core, HealthState.failed);
+    expect(h.degraded, isFalse);
+    expect(h.canSwitchToFastest, isFalse);
+  });
+
   test('nothing is degraded before the core is connected', () {
     final h = ConnectionHealth.from(const Waiting(), _list(pick: _proxy('mine', _timeout)), ChainStatus.off);
     expect(h.core, HealthState.pending);
