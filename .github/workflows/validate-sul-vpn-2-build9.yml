@@ -1,0 +1,83 @@
+name: Validate SUL VPN 2 Build 9
+
+on:
+  push:
+    branches:
+      - sul-vpn-2-build9
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sul-vpn-2-build9-validation
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      CHANNEL: prod
+    steps:
+      - name: Checkout Build 9 commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Prepare Flutter, Android dependencies and Hiddify Core
+        uses: ./.github/actions/setup-flutter
+        with:
+          platform: android-apk
+          install-deps: true
+          generated-code: false
+
+      - name: Test connection health and recovery decisions
+        run: flutter test test/features/proxy/connection_health_test.dart --reporter expanded
+
+      - name: Test AmneziaWG 3.1 parameter generator
+        run: flutter test test/features/profile/config_editor/awg_parameter_generator_test.dart --reporter expanded
+
+      - name: Test default server health interval
+        run: flutter test test/singbox/model/default_proxy_interval_test.dart --reporter expanded
+
+      - name: Build and verify ARM64 and Universal APKs
+        run: |
+          set -euo pipefail
+          make android-apk-release
+          mkdir -p out
+          ARM64_APK="$(find build/app/outputs -type f -name '*arm64-v8a*.apk' | head -n 1)"
+          UNIVERSAL_APK="$(find build/app/outputs -type f -iname '*universal*.apk' | head -n 1)"
+          test -n "$ARM64_APK" || { echo "ARM64 split APK was not produced"; exit 1; }
+          test -n "$UNIVERSAL_APK" || { echo "Universal APK was not produced"; exit 1; }
+          unzip -Z1 "$ARM64_APK" | grep -q '^lib/arm64-v8a/'
+          if unzip -Z1 "$ARM64_APK" | grep -Eq '^lib/(armeabi-v7a|x86_64)/'; then
+            echo "ARM64 split unexpectedly contains another ABI"
+            exit 1
+          fi
+          for ABI in arm64-v8a armeabi-v7a x86_64; do
+            unzip -Z1 "$UNIVERSAL_APK" | grep -q "^lib/$ABI/" || {
+              echo "Universal APK is missing ABI: $ABI"
+              exit 1
+            }
+          done
+          cp "$ARM64_APK" out/SUL-VPN-2-arm64.apk
+          cp "$UNIVERSAL_APK" out/SUL-VPN-2-universal.apk
+          (cd out && sha256sum SUL-VPN-2-arm64.apk SUL-VPN-2-universal.apk | tee SHA256SUMS.txt)
+
+      - name: Upload validation APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: SUL-VPN-2-Build-9-Validation
+          path: out/
+          retention-days: 14
