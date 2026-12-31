@@ -591,22 +591,19 @@ class _Logo extends StatelessWidget {
   static const _cuts = [0.0, 17.6 / 64, 45.6 / 64, 1.0];
 
   @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: size,
-    child: Stack(
-      children: [
-        for (var b = 0; b < 3; b++)
-          ClipRect(
-            clipper: _ColumnClip(_cuts[b], _cuts[b + 1]),
-            child: Assets.images.logo.svg(
-              width: size,
-              height: size,
-              colorFilter: ColorFilter.mode(colors[b], BlendMode.srcIn),
-            ),
-          ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final opacity = colors.fold<double>(0, (total, color) => total + color.a) / colors.length;
+    return SizedBox.square(
+      dimension: size,
+      child: Opacity(
+        opacity: opacity,
+        child: Image.asset(
+          'assets/branding/prepared/flutter/ui-mark-512.png',
+          fit: BoxFit.contain,
+        ),
+      ),
+    );
+  }
 }
 
 class _ColumnClip extends CustomClipper<Rect> {
