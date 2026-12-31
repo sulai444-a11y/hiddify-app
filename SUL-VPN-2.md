@@ -16,3 +16,7 @@ This project is derived from [hiddify/hiddify-app](https://github.com/hiddify/hi
 
 ## Important
 The APK has not yet been built or device-tested. A successful GitHub Actions run and an Android installation/connection test are still required.
+
+## Product roadmap
+
+See [SUL VPN 2 Product & Engineering Improvement Plan](SUL-VPN-2-IMPROVEMENT-PLAN.md) for the source audit, prioritized reliability work, privacy requirements, Android test matrix, and release checklist.
