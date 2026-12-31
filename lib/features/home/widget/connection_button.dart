@@ -497,7 +497,7 @@ class _ConnectionButton extends HookWidget {
                                     radius: _size / 2,
                                     traffic: still ? stillLightTraffic(target, background: !ambient) : light.traffic,
                                     dark: theme.brightness == Brightness.dark,
-                                    drawLogo: !useImage,
+                                    drawLogo: false,
                                     logoOpacity: look == _Look.loading ? .38 : 1,
                                     pixelRatio: MediaQuery.devicePixelRatioOf(context),
                                     simple: still,
@@ -508,6 +508,26 @@ class _ConnectionButton extends HookWidget {
                           ),
                         ),
                       ),
+                      if (!useImage)
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: ExcludeSemantics(
+                              child: Opacity(
+                                opacity: look == _Look.loading ? .38 : 1,
+                                child: Align(
+                                  alignment: const Alignment(0, -.02),
+                                  child: SizedBox.square(
+                                    dimension: _size / 2,
+                                    child: Image.asset(
+                                      'assets/branding/prepared/flutter/ui-mark-512.png',
+                                      fit: BoxFit.contain,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       // the ink only tints the face a little: a solid hover or focus color would hide the logo
                       Listener(
                         onPointerDown: onHold == null ? null : (_) => hold.forward(),
