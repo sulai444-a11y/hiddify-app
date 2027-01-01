@@ -5,7 +5,7 @@ on:
   # avoids duplicate push + pull_request runs competing for the same concurrency slot.
   push:
     branches:
-      - sultan-vpn-build13
+      - sultan-vpn-build13-whitelist
   workflow_dispatch:
 
 permissions:
