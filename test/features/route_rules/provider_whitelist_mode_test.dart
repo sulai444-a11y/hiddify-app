@@ -54,6 +54,10 @@ void main() {
   });
 
   group('Provider allowlist with Kill Switch', () {
+    const directRule = {'name': 'provider-direct', 'enabled': true, 'outbound': 'direct'};
+    const proxyRule = {'name': 'provider-proxy', 'enabled': true, 'outbound': 'proxy'};
+    const regionRule = {'name': 'builtin:bypassRegion', 'enabled': true, 'outbound': 'direct'};
+
     test('allowlist BLOCK fallback survives the real profile-to-Kill-Switch composition', () {
       const explicitDirect = {'name': 'user-direct', 'enabled': true, 'outbound': 'direct'};
       const explicitProxy = {'name': 'user-proxy', 'enabled': true, 'outbound': 'proxy'};
@@ -88,10 +92,6 @@ void main() {
       expect(result['region'], 'ru');
       expect((result['route-rule'] as Map)['rules'], [explicitDirect, regionRule]);
     });
-
-    const directRule = {'name': 'provider-direct', 'enabled': true, 'outbound': 'direct'};
-    const proxyRule = {'name': 'provider-proxy', 'enabled': true, 'outbound': 'proxy'};
-    const regionRule = {'name': 'builtin:bypassRegion', 'enabled': true, 'outbound': 'direct'};
 
     test('Kill Switch preserves BLOCK fallback and explicit allowlist rules', () {
       final result = ConfigOptionRepository.withKillSwitch({
