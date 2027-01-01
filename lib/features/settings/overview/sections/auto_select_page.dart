@@ -1,5 +1,6 @@
 import 'package:dartx/dartx.dart';
 import 'package:hiddify/core/localization/translations.dart';
+import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_notifier.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
@@ -48,6 +49,13 @@ class AutoSelectPage extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: Text(a.manualNote, style: theme.textTheme.bodySmall),
+          ),
+          SwitchListTile.adaptive(
+            secondary: const Icon(Icons.swap_horiz_rounded),
+            title: Text(a.autoFailover),
+            subtitle: Text(a.autoFailoverDescription),
+            value: ref.watch(Preferences.autoFailover),
+            onChanged: (value) => ref.read(Preferences.autoFailover.notifier).update(value),
           ),
           const Divider(),
           const _CheckIntervalTile(),

@@ -50,6 +50,10 @@ abstract class Preferences {
   // core keeps the main group's last pick over the mode, also across a restart (#2522).
   static final autoModeSelectPending = PreferencesNotifier.create<bool, bool>("auto_mode_select_pending", false);
 
+  /// Automatically switch a failed manual selection to the healthy lowest-latency server.
+  /// Off by default to keep server changes under user control.
+  static final autoFailover = PreferencesNotifier.create<bool, bool>("auto_failover", false);
+
   /// The user's last pick in each selectable proxy group, by group tag. On the desktop each service
   /// mode can run its own core (the VPN service, the proxy engine), and each core remembers only the
   /// picks made in it: this one is shared by them all (#3078).

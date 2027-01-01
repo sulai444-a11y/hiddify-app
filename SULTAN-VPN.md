@@ -15,3 +15,12 @@ The app delegates remote rule-set downloading and caching to Hiddify Core. The a
 The app's proxy-type model now explicitly recognizes **AnyTLS** in addition to the existing VLESS, VMess, Trojan, Hysteria/Hysteria2, TUIC, ShadowTLS, Naive, Shadowsocks, WireGuard/AmneziaWG, SSH, Mieru, Juicity and ShadowQUIC types. Build 11 CI checks the model's type recognition for these entries.
 
 This is a UI/model recognition check, not proof that every profile format imports correctly or that a server can be reached. VLESS Reality and Vision are settings/flow within VLESS, not independent proxy types. Actual import and generated-core-config tests, followed by connection tests against real user-provided servers, are still required before describing each protocol as fully validated. The pinned app core remains 6.4.0; do not infer support from the latest upstream sing-box documentation alone. The model also recognizes Snell and TrustTunnel as types exposed by the core.
+
+## Build 12 — Opt-in automatic failover
+
+- Adds an **off-by-default** preference in Auto select: when the manually selected server times out while the core is connected and the `lowest` group has a healthy server, the app can switch the main selector to that healthy choice.
+- The failover reuses the app's existing connection-health model and `lowest` group selection; it does not invent or add server endpoints.
+- The preference is stored locally and applies only when the user explicitly enables it. A healthy manual selection is never replaced just because another server has a lower ping.
+- This is a health-check based fallback, not a guarantee of internet reachability. It does not yet test application-specific destinations or prove that every route works.
+- Build 12 keeps the single Universal APK target (arm64-v8a, armeabi-v7a and x86_64). CI must pass before publishing an APK.
+

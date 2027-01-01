@@ -100,6 +100,13 @@ void main() {
     expect(h.canSwitchToFastest, isTrue);
   });
 
+  test('a single-proxy profile has no fallback group to switch to', () {
+    final list = OutboundGroupList(items: [OutboundGroup(tag: 'select', items: [_proxy('mine', _timeout)])]);
+    final h = ConnectionHealth.from(const Connected(), list, ChainStatus.off);
+    expect(h.fastest, isNull);
+    expect(h.canSwitchToFastest, isFalse);
+  });
+
   test('a dead selected server is not offered a fallback when fastest also fails', () {
     final h = ConnectionHealth.from(
       const Connected(),

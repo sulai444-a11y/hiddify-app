@@ -101,7 +101,11 @@ class ConnectionHealth {
 
   /// The user's pick is down while "lowest" has a working server to offer instead.
   bool get canSwitchToFastest =>
-      core == HealthState.ok && pickedByHand && pick == HealthState.failed && fastestState == HealthState.ok;
+      core == HealthState.ok &&
+      fastest != null &&
+      pickedByHand &&
+      pick == HealthState.failed &&
+      fastestState == HealthState.ok;
 
   /// Connected, but the traffic does not get through.
   bool get degraded =>
