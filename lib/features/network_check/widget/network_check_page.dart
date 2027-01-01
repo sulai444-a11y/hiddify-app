@@ -1,4 +1,5 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:gap/gap.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/theme/theme_extensions.dart';
@@ -76,7 +77,24 @@ class NetworkCheckPage extends HookConsumerWidget {
                 ),
               ],
               if (report != null) ...[
-                if (report.done) ...[const Gap(16), _SuggestionCard(report: report)],
+                if (report.done) ...[
+                  const Gap(16),
+                  _SuggestionCard(report: report),
+                  const Gap(12),
+                  Text(
+                    t.pages.proxies.connectToSeeProxies,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const Gap(8),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: OutlinedButton.icon(
+                      onPressed: () => context.pushNamed('proxies'),
+                      icon: const Icon(Icons.dns_rounded),
+                      label: Text(t.pages.proxies.title),
+                    ),
+                  ),
+                ],
                 const Gap(16),
                 for (final result in report.results) _CheckTile(result: result),
               ],
