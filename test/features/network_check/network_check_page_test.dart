@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/theme/theme_extensions.dart';
 import 'package:hiddify/features/connection/model/connection_status.dart';
@@ -47,13 +48,30 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
+    final router = GoRouter(
+      initialLocation: '/home',
+      routes: [
+        GoRoute(
+          path: '/home',
+          builder: (_, _) => const NetworkCheckPage(),
+          routes: [
+            GoRoute(
+              path: 'proxies',
+              name: 'proxies',
+              builder: (_, _) => const Scaffold(body: Text('Proxy list opened')),
+            ),
+          ],
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
     final t = await container.read(translationsProvider.future);
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: MaterialApp(
+        child: MaterialApp.router(
+          routerConfig: router,
           theme: ThemeData(extensions: const [ConnectionButtonTheme.light]),
-          home: const NetworkCheckPage(),
         ),
       ),
     );
@@ -109,6 +127,13 @@ void main() {
     );
     await tester.pump();
     expect(find.text(nc.suggestion.dnsTunnel.title), findsOneWidget);
+    expect(find.text(t.pages.proxies.title), findsOneWidget);
+    expect(find.text(t.pages.proxies.connectToSeeProxies), findsOneWidget);
+    await tester.tap(find.text(t.pages.proxies.title));
+    await tester.pumpAndSettle();
+    expect(find.text('Proxy list opened'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     expect(find.text('${nc.status.failed} · ${nc.answered(ok: 0, total: 1)}'), findsOneWidget);
     expect(find.text('${nc.status.ok} · ${nc.answered(ok: 1, total: 1)}'), findsOneWidget);
 
