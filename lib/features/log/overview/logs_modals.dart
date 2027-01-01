@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -13,7 +12,7 @@ import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/router/go_router/go_router_notifier.dart';
 import 'package:hiddify/features/log/data/log_data_providers.dart';
 import 'package:hiddify/features/log/data/log_path_resolver.dart';
-import 'package:hiddify/features/crash_report/data/report_scrub.dart';
+import 'package:hiddify/features/log/data/log_export_sanitizer.dart';
 import 'package:hiddify/features/log/overview/download_to_phone_dialog.dart';
 import 'package:hiddify/features/log/overview/logs_overview_notifier.dart';
 import 'package:hiddify/features/log/overview/logs_page.dart';
@@ -234,12 +233,7 @@ Future<bool> saveFileAs(
   String mimeType = 'application/octet-stream',
   bool sanitizeText = false,
 }) async {
-  var exportFile = file;
-  if (sanitizeText) {
-    final content = utf8.decode(await file.readAsBytes(), allowMalformed: true);
-    exportFile = File('${file.path}.sanitized.txt');
-    await exportFile.writeAsString(scrubReportText(content), flush: true);
-  }
+  final exportFile = sanitizeText ? await createSanitizedLogExport(file) : file;
 
   // a TV has no share sheet to speak of: a phone on the same Wi-Fi downloads it from a QR code
   if (await isAndroidTelevision()) {
