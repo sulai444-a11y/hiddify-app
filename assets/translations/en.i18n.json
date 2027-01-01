@@ -1427,6 +1427,18 @@
         "title": "Advanced",
         "subtitle": "Tools to analyse your network"
       },
+      "restrictedNetwork": {
+        "title": "Restricted network mode",
+        "subtitle": "For networks that limit VPN connections",
+        "enable": "Enable restricted network mode",
+        "description": "Enables TLS fragmentation for supported TCP/TLS connections and blocks QUIC so compatible apps can fall back to TCP.",
+        "limitation": "This is a compatibility preset, not a guaranteed bypass. It cannot change the server protocol or make a blocked server reachable. TLS padding is not enabled because the pinned core currently does not apply that option.",
+        "checkNetwork": "Check this network",
+        "checkNetworkHint": "Open connection diagnostics and test available servers.",
+        "psiphonTitle": "Psiphon Multi-CDN",
+        "psiphonHint": "Add a community-maintained fallback profile. Availability depends on your network; TCP only.",
+        "psiphonConsent": "This profile uses the Psiphon network through the Psiphon tunnel core integrated into Hiddify. It uses CDN fronting and checks multiple supported CDN sets for available connection paths. No personal server or Psiphon account is required. Availability and performance depend on your network, and Psiphon connections support TCP only. By adding this profile, you agree to Psiphon's license (https://psiphon.ca/en/license.html) and acknowledge its privacy policy (https://psiphon.ca/en/privacy.html)."
+      },
       "tlsTricks": {
         "title": "TLS tricks",
         "enable": "Turn on fragment",
