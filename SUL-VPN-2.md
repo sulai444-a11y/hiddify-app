@@ -20,3 +20,24 @@ The Build 10 GitHub Actions workflow runs focused tests and builds a single Univ
 
 ## Upstream and licensing
 SULTAN VPN is an independent branded build derived from [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app), and retains the upstream GPL-3.0 licensing and notices. It is not an official Hiddify release.
+
+## Russia Smart Routing (opt-in)
+
+The Routing settings page now includes a **Russia Smart Routing** preset. After confirmation it arranges separate rules in this order:
+
+1. LAN/private networks — DIRECT.
+2. ITDog `russia_inside.srs` — PROXY (blocked resources and selected services that need a non-Russian exit).
+3. ITDog `russia_outside.srs` — DIRECT.
+4. RU Standard `ru-standard.singbox.srs` — DIRECT.
+5. Hiddify Geo `geosite-ru.srs` and `geoip-ru.srs` — DIRECT.
+6. Unmatched traffic — PROXY fallback.
+
+The PROXY exception is deliberately above the broader Russian DIRECT rules. The preset moves its rules above existing custom rules; users can subsequently reorder or disable rules manually. The lists are remote, community-maintained data and may be incomplete or change.
+
+### Rule-set sources checked for this build
+
+- ITDog `allow-domains`: release `2026-12-28_19-20` (published 2026-12-28). SHA-256: `russia_inside.srs` = `b14105d17273ed6084334bf6fa1a781a5e95d66c2fff1f345c4cd8fe1836dc7b`; `russia_outside.srs` = `792f961204ca9bd7d7438888e77ab673dc82ebfce82662267cb8181bf04d2a30`. The repository does not declare a license in GitHub metadata; the app references the remote files and does not bundle them.
+- `kyoresuas/ru-direct`: MIT licensed. Manifest generation time checked: `2026-12-31T10:04:00Z`. SHA-256 for `ru-standard.singbox.srs`: `648b4d06403e2d53732b8d111c0a02ecc5bc1e30f4082268a28801a33da66a25`.
+- Hiddify Geo: `country/geosite-ru.srs` and `country/geoip-ru.srs` from the upstream `rule-set` branch.
+
+The app delegates remote rule-set downloading and caching to Hiddify Core. The app does not currently implement a separate checksum/rollback manager for these community lists; real-world routing tests are still required.
