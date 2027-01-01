@@ -1,0 +1,84 @@
+name: Validate SULTAN VPN Build 10
+
+on:
+  push:
+    branches:
+      - sultan-vpn-build10
+  pull_request:
+    branches:
+      - sul-vpn-2-build9
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sultan-vpn-build10-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      CHANNEL: prod
+    steps:
+      - name: Checkout SULTAN VPN Build 10
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Prepare Flutter, Android dependencies and Hiddify Core
+        uses: ./.github/actions/setup-flutter
+        with:
+          platform: android-apk
+          install-deps: true
+          generated-code: false
+
+      - name: Generate localized translations
+        run: make translate
+
+      - name: Test Russia Smart Routing rules
+        run: flutter test test/features/route_rules/russia_smart_routing_test.dart --reporter expanded
+
+      - name: Test connection health and recovery decisions
+        run: flutter test test/features/proxy/connection_health_test.dart --reporter expanded
+
+      - name: Test AmneziaWG 3.1 parameter generator
+        run: flutter test test/features/profile/config_editor/awg_parameter_generator_test.dart --reporter expanded
+
+      - name: Test default server health interval
+        run: flutter test test/singbox/model/default_proxy_interval_test.dart --reporter expanded
+
+      - name: Build and verify one Universal APK
+        run: |
+          set -euo pipefail
+          make android-apk-release
+          mkdir -p out
+          UNIVERSAL_APK="$(find build/app/outputs -type f -iname '*universal*.apk' | head -n 1)"
+          test -n "$UNIVERSAL_APK" || { echo "Universal APK was not produced"; exit 1; }
+          for ABI in arm64-v8a armeabi-v7a x86_64; do
+            unzip -Z1 "$UNIVERSAL_APK" | grep -q "^lib/$ABI/" || {
+              echo "Universal APK is missing ABI: $ABI"
+              exit 1
+            }
+          done
+          cp "$UNIVERSAL_APK" out/SULTAN-VPN-universal.apk
+          (cd out && sha256sum SULTAN-VPN-universal.apk | tee SHA256SUMS.txt)
+
+      - name: Upload the Universal APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SULTAN-VPN-Build-10-Validation
+          path: out/
+          retention-days: 14

@@ -11,6 +11,7 @@ import 'package:hiddify/core/model/region.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
+import 'package:hiddify/singbox/model/singbox_config_enum.dart';
 import 'package:hiddify/hiddifycore/generated/v2/config/route_rule.pb.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -19,6 +20,12 @@ part 'rules_notifier.g.dart';
 
 const _geoUrl = 'https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set';
 const _geositeUrl = 'https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set';
+const _russiaInsideProxyUrl =
+    'https://github.com/itdoginfo/allow-domains/releases/latest/download/russia_inside.srs';
+const _russiaOutsideDirectUrl =
+    'https://github.com/itdoginfo/allow-domains/releases/latest/download/russia_outside.srs';
+const _russiaStandardDirectUrl =
+    'https://raw.githubusercontent.com/kyoresuas/ru-direct/release/ru-standard.singbox.srs';
 
 /// Rules the app ships with, in the order a new list starts with. They are always in the list: the user can
 /// only switch and move them, and their content comes from here, so an update can change it.
@@ -26,7 +33,10 @@ enum BuiltinRule {
   bypassLan(enabledByDefault: true),
   systemDirect(enabledByDefault: false),
   blockAds(enabledByDefault: false),
-  bypassRegion(enabledByDefault: true);
+  bypassRegion(enabledByDefault: true),
+  russiaInsideProxy(enabledByDefault: false),
+  russiaOutsideDirect(enabledByDefault: false),
+  russiaStandardDirect(enabledByDefault: false);
 
   const BuiltinRule({required this.enabledByDefault});
 
@@ -65,6 +75,9 @@ enum BuiltinRule {
     },
     blockAds => t.pages.settings.routing.builtinRules.blockAds,
     bypassRegion => t.pages.settings.routing.builtinRules.bypassRegion(region: region.presentName(t)),
+    russiaInsideProxy => t.pages.settings.routing.builtinRules.russiaInsideProxy,
+    russiaOutsideDirect => t.pages.settings.routing.builtinRules.russiaOutsideDirect,
+    russiaStandardDirect => t.pages.settings.routing.builtinRules.russiaStandardDirect,
   };
 
   Rule get rule => switch (this) {
@@ -164,6 +177,10 @@ enum BuiltinRule {
       outbound: Outbound.direct,
       ruleSets: ['$_geoUrl/country/geosite-{region}.srs', '$_geoUrl/country/geoip-{region}.srs'],
     ),
+    // Specific proxy exceptions must precede the broader Russian DIRECT lists.
+    russiaInsideProxy => Rule(outbound: Outbound.proxy, ruleSets: [_russiaInsideProxyUrl]),
+    russiaOutsideDirect => Rule(outbound: Outbound.direct, ruleSets: [_russiaOutsideDirectUrl]),
+    russiaStandardDirect => Rule(outbound: Outbound.direct, ruleSets: [_russiaStandardDirectUrl]),
   }..name = key;
 }
 
@@ -199,9 +216,16 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
   List<Rule> _withBuiltins(List<Rule> saved) {
     final region = ref.read(ConfigOptions.region);
     // the built-ins the list needs, in their own order; each one found in the saved list is crossed off
+    const russiaOnly = {
+      BuiltinRule.russiaInsideProxy,
+      BuiltinRule.russiaOutsideDirect,
+      BuiltinRule.russiaStandardDirect,
+    };
     final missing = {
       for (final builtin in BuiltinRule.values)
-        if (builtin != BuiltinRule.bypassRegion || region != Region.other) builtin,
+        if ((builtin != BuiltinRule.bypassRegion || region != Region.other) &&
+            (!russiaOnly.contains(builtin) || region == Region.ru))
+          builtin,
     };
     final rules = <Rule>[];
     for (final rule in saved) {
@@ -274,6 +298,33 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
     current.firstWhere((rule) => rule.listOrder == listOrder).enabled = enabled;
     state = current.toList();
     await _updateFile();
+  }
+
+  /// Applies an explicit Russia Smart Routing preset. Proxy exceptions are placed before
+  /// the broader DIRECT rules; unmatched traffic remains on the configured proxy default.
+  Future<void> applyRussiaSmartRoutingPreset() async {
+    await ref.read(ConfigOptions.region.notifier).update(Region.ru);
+    // Ensure region-only built-ins exist even on a fresh install before writing the preset order.
+    state = _withBuiltins(state);
+    await _updateFile();
+    await ref.read(ConfigOptions.defaultOutbound.notifier).update(DefaultOutbound.proxy);
+
+    const order = [
+      BuiltinRule.bypassLan,
+      BuiltinRule.russiaInsideProxy,
+      BuiltinRule.russiaOutsideDirect,
+      BuiltinRule.russiaStandardDirect,
+      BuiltinRule.bypassRegion,
+    ];
+    for (final (targetIndex, builtin) in order.indexed) {
+      var index = state.indexWhere((rule) => rule.name == builtin.key);
+      if (index < 0) throw StateError('Missing built-in routing rule: ${builtin.key}');
+      if (!state[index].enabled) {
+        await updateEnabled(true, state[index].listOrder);
+      }
+      index = state.indexWhere((rule) => rule.name == builtin.key);
+      if (index != targetIndex) await reorder(index, targetIndex);
+    }
   }
 
   //export Clipboard

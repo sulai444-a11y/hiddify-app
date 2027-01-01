@@ -1,6 +1,6 @@
 {
   "common": {
-    "appTitle": "Hiddify",
+    "appTitle": "SULTAN VPN",
     "start": "Start",
     "version": "Version",
     "ok": "OK",
@@ -111,7 +111,7 @@
       "tapProfileToSwitch": "Tap the profile to switch profiles"
     },
     "homeWidget": {
-      "openApp": "Open Hiddify",
+      "openApp": "Open SULTAN VPN",
       "tapAgainToStop": "Tap again to stop",
       "actions": {
         "update": "Update subscription",
@@ -129,7 +129,7 @@
         "buttons": "Buttons",
         "buttonsHint": "Shown in a row under the widget",
         "save": "Save",
-        "noProfiles": "Open Hiddify once to list your profiles here."
+        "noProfiles": "Open SULTAN VPN once to list your profiles here."
       }
     },
     "proxies": {
@@ -1195,7 +1195,10 @@
             "linux": "Linux updates"
           },
           "blockAds": "Ads and malware",
-          "bypassRegion": "Sites in $region"
+          "bypassRegion": "Sites in $region",
+          "russiaInsideProxy": "Blocked in Russia and selected global services · Proxy",
+          "russiaOutsideDirect": "Russian services requiring a Russian IP · Direct",
+          "russiaStandardDirect": "Russian services · Direct"
         },
         "appBasedRouting": {
           "title": "App-based routing",
@@ -1325,6 +1328,15 @@
           "proxyDescription": "Traffic no rule matches goes through the proxy",
           "directDescription": "Only traffic your rules send to the proxy uses it",
           "blockDescription": "Traffic no rule matches is blocked"
+        },
+        "russiaSmartRouting": {
+          "title": "Russia Smart Routing",
+          "subtitle": "Russian services go DIRECT; known blocked resources and selected global services go PROXY. Other traffic follows the PROXY fallback.",
+          "confirmTitle": "Apply Russia Smart Routing?",
+          "confirmMessage": "This preset enables the LAN DIRECT rule, routes the community-maintained Russia-inside list through PROXY, then sends Russian service lists and the Russian region rule DIRECT. Unmatched traffic remains PROXY. These rules move above your custom rules; you can reorder or edit them afterwards. Community lists may be incomplete or change.",
+          "apply": "Apply",
+          "active": "Active",
+          "applied": "Russia Smart Routing enabled"
         }
       },
       "dns": {

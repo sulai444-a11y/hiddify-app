@@ -5,6 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/region.dart';
+import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/shimmer_skeleton.dart';
@@ -86,6 +87,7 @@ class RoutingOptionsPage extends HookConsumerWidget {
           children: [
             // native, so it applies before every rule
             if (PlatformUtils.isAndroid) const _AppBasedRoutingSection(),
+            const _RussiaSmartRoutingPreset(),
             const _PinnedOptions(),
           ],
         ),
@@ -516,6 +518,72 @@ class _AutoSelectionIssue extends StatelessWidget {
         Flexible(
           child: Text(text, style: TextStyle(color: color)),
         ),
+      ],
+    );
+  }
+}
+
+
+/// An opt-in preset: proxy exceptions first, Russian DIRECT lists next, and PROXY as the fallback.
+class _RussiaSmartRoutingPreset extends ConsumerWidget {
+  const _RussiaSmartRoutingPreset();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsProvider).requireValue;
+    final preset = t.pages.settings.routing.russiaSmartRouting;
+    final region = ref.watch(ConfigOptions.region);
+    final defaultOutbound = ref.watch(ConfigOptions.defaultOutbound);
+    final rules = ref.watch(rulesNotifierProvider);
+    const order = [
+      BuiltinRule.bypassLan,
+      BuiltinRule.russiaInsideProxy,
+      BuiltinRule.russiaOutsideDirect,
+      BuiltinRule.russiaStandardDirect,
+      BuiltinRule.bypassRegion,
+    ];
+    final active = region == Region.ru &&
+        defaultOutbound == DefaultOutbound.proxy &&
+        order.indexed.every((entry) {
+          final index = rules.indexWhere((rule) => rule.name == entry.$2.key);
+          return index == entry.$1 && rules[index].enabled;
+        });
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ListTile(
+          title: Text(preset.title),
+          subtitle: Text(preset.subtitle),
+          trailing: TextButton(
+            onPressed: active
+                ? null
+                : () async {
+                    final confirmed = await showDialog<bool>(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: Text(preset.confirmTitle),
+                        content: SingleChildScrollView(child: Text(preset.confirmMessage)),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.of(context).pop(false),
+                            child: Text(t.common.cancel),
+                          ),
+                          FilledButton(
+                            onPressed: () => Navigator.of(context).pop(true),
+                            child: Text(preset.apply),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (confirmed != true || !context.mounted) return;
+                    await ref.read(rulesNotifierProvider.notifier).applyRussiaSmartRoutingPreset();
+                    ref.read(inAppNotificationControllerProvider).showSuccessToast(preset.applied);
+                  },
+            child: Text(active ? preset.active : preset.apply),
+          ),
+        ),
+        const Divider(height: 1, indent: 16, endIndent: 16),
       ],
     );
   }
