@@ -1062,6 +1062,8 @@
         "realSpeedTestNone": "None",
         "realSpeedTestKb": "$size KB",
         "manualNote": "A server you pick by hand on the proxies page is kept until you choose a goal here again.",
+        "autoFailover": "Automatically switch if my server fails",
+        "autoFailoverDescription": "When your manually selected server stops responding and another server is healthy, switch to the fastest working one. Off by default.",
         "balanceGroup": "Auto",
         "spreadNow": "several servers"
       },
