@@ -416,6 +416,12 @@ abstract class ConfigOptions {
 
   static final independentDnsCache = PreferencesNotifier.create<bool, bool>("independent-dns-cache", true);
 
+  /// App-only switch for the restricted-network preset; the core receives its concrete options below.
+  static final restrictedNetworkMode = PreferencesNotifier.create<bool, bool>(
+    "restricted-network-mode",
+    false,
+  );
+
   static final enableTlsFragment = PreferencesNotifier.create<bool, bool>("enable-tls-fragment", false);
 
   /// What the fragment cuts: the whole ClientHello, only its part up to the end of the server name (the rest goes in
