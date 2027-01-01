@@ -52,7 +52,7 @@ jobs:
       - name: Format changed Build 14 Dart files
         run: dart format lib/features/settings/data/config_option_repository.dart lib/features/settings/overview/sections/routing_options_page.dart test/features/route_rules/provider_whitelist_mode_test.dart
 
-      - name: Analyze changed Build 14 Dart files
+      - name: Static analysis for changed Build 14 Dart files
         run: flutter analyze --no-pub lib/features/settings/data/config_option_repository.dart lib/features/settings/overview/sections/routing_options_page.dart test/features/route_rules/provider_whitelist_mode_test.dart
 
       - name: Test provider allowlist, Kill Switch, DNS and IPv6 policy
