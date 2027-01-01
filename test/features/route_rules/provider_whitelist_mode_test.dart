@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hiddify/features/route_rules/notifier/rules_notifier.dart';
 import 'package:hiddify/core/preferences/preferences_provider.dart';
+import 'package:hiddify/features/route_rules/notifier/rules_notifier.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hiddify/hiddifycore/generated/v2/config/route_rule.pb.dart';
 import 'package:hiddify/singbox/model/singbox_config_enum.dart';
@@ -29,6 +29,26 @@ void main() {
       expect(BuiltinRule.russiaInsideProxy.rule.outbound, Outbound.proxy);
       expect(BuiltinRule.russiaOutsideDirect.rule.outbound, Outbound.direct);
       expect(BuiltinRule.russiaStandardDirect.rule.outbound, Outbound.direct);
+    });
+  });
+
+  group('Provider allowlist and profile overrides', () {
+    test('a subscription cannot replace the BLOCK fallback while allowlist mode is on', () {
+      final result = ConfigOptionRepository.keepOwnProviderWhitelistMode(
+        {'default-outbound': DefaultOutbound.direct.key, 'route-rule': {'rules': []}},
+        enabled: true,
+      );
+
+      expect(result['default-outbound'], DefaultOutbound.block.key);
+      expect((result['route-rule'] as Map)['rules'], isEmpty);
+    });
+
+    test('profile fallback remains unchanged while allowlist mode is off', () {
+      final merged = {'default-outbound': DefaultOutbound.direct.key};
+      expect(
+        ConfigOptionRepository.keepOwnProviderWhitelistMode(merged, enabled: false),
+        same(merged),
+      );
     });
   });
 
@@ -88,7 +108,7 @@ void main() {
       const dns = 'https://dns.example/dns-query';
       final result = ConfigOptionRepository.withKillSwitch({
         'default-outbound': DefaultOutbound.block.key,
-        'ipv6-mode': 'ipv4-only',
+        'ipv6-mode': 'ipv4_only',
         'remote-dns-only': true,
         'remote-dns-address': dns,
       });
