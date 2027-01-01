@@ -13,7 +13,7 @@ SULTAN VPN is an Android-first branded VPN client based on Hiddify 6.4.0.
 - Android app name, activity labels, widget labels, notification channel, phone-import page header and package description use SULTAN VPN.
 - The SUL-style mark is retained for now; a visual identity redesign is not part of this naming change.
 - App source and Hiddify Core pins are aligned to 6.4.0; the Android build workflow must verify the matching Core AAR.
-- Russia Smart Routing whitelist mode is not implemented yet; the existing design document is not a functioning feature.
+- Russia Smart Routing is implemented as an opt-in preset in Routing settings. It applies separate built-in LAN DIRECT, Russia-inside PROXY, Russia-outside DIRECT, RU Standard DIRECT and Hiddify Russia DIRECT rules, with PROXY as the unmatched-traffic fallback. Automated and real-device validation are still pending.
 
 ## Validation
 The Build 10 GitHub Actions workflow runs focused tests and builds a single Universal APK. Until the run succeeds, this branch is not build-verified. A physical Android install and real VPN/server connection test are also still required.
