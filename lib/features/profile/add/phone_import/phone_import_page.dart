@@ -22,7 +22,7 @@ typedef PhoneImportPageText = ({
   String footer,
 });
 
-/// The page a phone opens: the SUL VPN mark, then a guide of four steps, the third holding the
+/// The page a phone opens: the SULTAN VPN mark, then a guide of four steps, the third holding the
 /// form that posts to [action]. Once a text was [sent], the first three are checked and the last,
 /// confirming on the TV, stands out. One self-contained document: no script, nothing loaded.
 String phoneImportPage(
@@ -61,7 +61,7 @@ String phoneImportPage(
     '<meta name="theme-color" content="#455FE9">',
     '<meta name="referrer" content="no-referrer">',
     '<title>${e(t.title)}</title><style>$_css</style></head><body><main class="wrap">',
-    '<header class="brand"><span class="logo">$_logo</span><span class="word">SUL VPN</span></header>',
+    '<header class="brand"><span class="logo">$_logo</span><span class="word">SULTAN VPN</span></header>',
     '<h1>${e(t.title)}</h1><p class="intro">${e(t.intro)}</p>',
     notice,
     '<ol class="steps">',
