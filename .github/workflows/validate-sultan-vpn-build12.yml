@@ -1,18 +1,17 @@
 name: Validate SULTAN VPN Build 12
 
 on:
+  # Push runs also publish commit checks to the open PR. Keeping one trigger
+  # avoids duplicate push + pull_request runs competing for the same concurrency slot.
   push:
     branches:
       - sultan-vpn-build12
-  pull_request:
-    branches:
-      - sultan-vpn-build11
 
 permissions:
   contents: read
 
 concurrency:
-  group: sultan-vpn-build12-validation
+  group: sultan-vpn-build12-validation-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
