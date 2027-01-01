@@ -1,10 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hiddify/hiddifycore/generated/v2/config/route_rule.pb.dart';
 import 'package:hiddify/features/route_rules/notifier/rules_notifier.dart';
+import 'package:hiddify/features/settings/data/config_option_repository.dart';
+import 'package:hiddify/hiddifycore/generated/v2/config/route_rule.pb.dart';
 import 'package:hiddify/singbox/model/singbox_config_enum.dart';
 
 void main() {
   group('Provider allowlist mode policy', () {
+    test('is opt-in and does not change the ordinary fallback', () {
+      expect(ConfigOptions.providerWhitelistMode.defaultValue, false);
+      expect(ConfigOptions.defaultOutbound.defaultValue, DefaultOutbound.proxy);
+    });
+
     test('unmatched traffic uses BLOCK while the mode is enabled', () {
       // The mode changes only the fallback outbound. Explicit routing rules keep
       // their own DIRECT or PROXY outbound.
@@ -16,6 +22,73 @@ void main() {
       expect(BuiltinRule.russiaInsideProxy.rule.outbound, Outbound.proxy);
       expect(BuiltinRule.russiaOutsideDirect.rule.outbound, Outbound.direct);
       expect(BuiltinRule.russiaStandardDirect.rule.outbound, Outbound.direct);
+    });
+  });
+
+  group('Provider allowlist with Kill Switch', () {
+    const directRule = {'name': 'provider-direct', 'enabled': true, 'outbound': 'direct'};
+    const proxyRule = {'name': 'provider-proxy', 'enabled': true, 'outbound': 'proxy'};
+    const regionRule = {'name': BuiltinRule.bypassRegion.key, 'enabled': true, 'outbound': 'direct'};
+
+    test('Kill Switch preserves BLOCK fallback and explicit allowlist rules', () {
+      final result = ConfigOptionRepository.withKillSwitch({
+        'enable-tun': false,
+        'set-system-proxy': true,
+        'strict-route': false,
+        'default-outbound': DefaultOutbound.block.key,
+        'unowned-tun': UnownedTun.bypass.key,
+        'region': 'ru',
+        'route-rule': {
+          'rules': [directRule, proxyRule, regionRule],
+        },
+      });
+
+      expect(result['enable-tun'], true);
+      expect(result['set-system-proxy'], false);
+      expect(result['strict-route'], true);
+      expect(result['default-outbound'], DefaultOutbound.block.key);
+      expect(result['unowned-tun'], UnownedTun.off.key);
+      expect(result['region'], 'other');
+      final rules = (result['route-rule'] as Map)['rules'] as List;
+      expect(rules, [directRule, proxyRule]);
+    });
+
+    test('custom routing keeps the user's explicit region rule without relaxing BLOCK', () {
+      final result = ConfigOptionRepository.withKillSwitch({
+        'default-outbound': DefaultOutbound.block.key,
+        'region': 'ru',
+        'route-rule': {
+          'rules': [directRule, regionRule],
+        },
+      }, customRouting: true);
+
+      expect(result['default-outbound'], DefaultOutbound.block.key);
+      expect(result['region'], 'ru');
+      expect((result['route-rule'] as Map)['rules'], [directRule, regionRule]);
+    });
+
+    test('ordinary direct fallback is forced through the tunnel unless custom routing was accepted', () {
+      final result = ConfigOptionRepository.withKillSwitch({
+        'default-outbound': DefaultOutbound.direct.key,
+        'region': 'ru',
+      });
+
+      expect(result['default-outbound'], DefaultOutbound.proxy.key);
+      expect(result['region'], 'other');
+    });
+
+    test('Kill Switch does not silently rewrite DNS or IPv6 preferences', () {
+      const dns = 'https://dns.example/dns-query';
+      final result = ConfigOptionRepository.withKillSwitch({
+        'default-outbound': DefaultOutbound.block.key,
+        'ipv6-mode': 'ipv4-only',
+        'remote-dns-only': true,
+        'remote-dns-address': dns,
+      });
+
+      expect(result['ipv6-mode'], 'ipv4-only');
+      expect(result['remote-dns-only'], true);
+      expect(result['remote-dns-address'], dns);
     });
   });
 }
