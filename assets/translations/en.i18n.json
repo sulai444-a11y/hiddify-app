@@ -1339,6 +1339,11 @@
           "apply": "Apply",
           "active": "Active",
           "applied": "Russia Smart Routing enabled"
+        },
+        "providerWhitelist": {
+          "title": "Provider allowlist mode",
+          "description": "Allow only destinations explicitly permitted by your routing rules. All unmatched traffic is blocked.",
+          "warning": "Add the provider-approved IP addresses and domains as explicit DIRECT or PROXY routing rules before enabling this mode. Your VPN server must itself be reachable on this network; this mode cannot bypass a provider block on the server address."
         }
       },
       "dns": {
