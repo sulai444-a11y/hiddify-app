@@ -29,6 +29,7 @@ NetworkCheckTarget _target(String name, NetworkCheckStatus status, {String detai
 void main() {
   late StreamController<NetworkCheckReport> reports;
   late int runs;
+  late GoRouter router;
 
   Future<Translations> show(
     WidgetTester tester, {
@@ -48,7 +49,7 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
-    final router = GoRouter(
+    router = GoRouter(
       initialLocation: '/home',
       routes: [
         GoRoute(
@@ -132,7 +133,7 @@ void main() {
     await tester.tap(find.text(t.pages.proxies.title));
     await tester.pumpAndSettle();
     expect(find.text('Proxy list opened'), findsOneWidget);
-    await tester.pageBack();
+    router.pop();
     await tester.pumpAndSettle();
     expect(find.text('${nc.status.failed} · ${nc.answered(ok: 0, total: 1)}'), findsOneWidget);
     expect(find.text('${nc.status.ok} · ${nc.answered(ok: 1, total: 1)}'), findsOneWidget);
