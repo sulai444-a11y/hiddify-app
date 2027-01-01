@@ -8,9 +8,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('Provider allowlist mode policy', () {
-    test('is opt-in and does not change the ordinary fallback', () {
-      expect(ConfigOptions.providerWhitelistMode.defaultValue, false);
-      expect(ConfigOptions.defaultOutbound.defaultValue, DefaultOutbound.proxy);
+    test('is opt-in and leaves ordinary mode on the proxy fallback', () async {
+      SharedPreferences.setMockInitialValues({});
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      await container.read(sharedPreferencesProvider.future);
+
+      expect(container.read(ConfigOptions.providerWhitelistMode), false);
+      expect(container.read(ConfigOptions.defaultOutbound), DefaultOutbound.proxy);
     });
 
     test('unmatched traffic uses BLOCK while the mode is enabled', () {
