@@ -192,18 +192,23 @@ class ActiveProxyNotifier extends _$ActiveProxyNotifier with AppLogger {
   @override
   AsyncValue<OutboundInfo> build() {
     final chain = ref.watch(activeChainProvider).status;
+    ref.watch(Preferences.autoFailover);
     ref.listen(connectionHealthProvider, (previous, next) {
       final canFailover = next?.canSwitchToFastest == true;
       if (!canFailover) {
         _autoFailoverTriggered = false;
         return;
       }
-      if (!ref.read(Preferences.autoFailover) || _autoFailoverTriggered) return;
+      if (!ref.read(Preferences.autoFailover)) {
+        _autoFailoverTriggered = false;
+        return;
+      }
+      if (_autoFailoverTriggered) return;
       final mainGroup = next?.mainGroup;
       if (mainGroup == null || mainGroup.isEmpty) return;
       _autoFailoverTriggered = true;
       unawaited(switchToLowest(mainGroup));
-    });
+    }, fireImmediately: true);
     return ref.watch(mainOutboundsNotifierProvider).whenData((list) => _activeOf(list, chain));
   }
 
