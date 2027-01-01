@@ -1,22 +1,21 @@
 # SULTAN VPN
 
-SULTAN VPN is an Android-first branded build based on the upstream Hiddify app v6.3.0.
+SULTAN VPN is an Android-first branded VPN client based on Hiddify. The current Build 10 branding branch still uses the verified 6.3.0 app/Core pairing; the 6.4.0 port is a separate, coordinated upgrade task.
 
-## Build target
-- Android ARM64 (arm64-v8a)
+## Android build target
 - Display name: SULTAN VPN
-- Application ID: com.sulvpn.two
-- App version: 6.3.0 (build 60301)
+- Package/application ID: `com.sulvpn.two` (kept stable for upgrade compatibility)
+- Current source version on this branch: 6.3.0+60302
+- Delivery target: one Universal APK containing `arm64-v8a`, `armeabi-v7a`, and `x86_64`
 
-## Build
-The upstream Hiddify project build workflow is retained. Open **Actions → CI → Run workflow** on branch `sul-vpn-2` and select the Android APK target. The workflow's Android build requires JDK 21, Flutter 3.50.3+, Android SDK 36 and the matching Hiddify Core AAR.
+## Build 10 status
+- Android app name, activity labels, widget labels, notification channel, phone-import page header and package description use SULTAN VPN.
+- The SUL-style mark is retained for now; a visual identity redesign is not part of this naming change.
+- Hiddify Core remains pinned to 6.3.0 until the 6.4.0 source and matching Core API/AAR can be upgraded and tested together.
+- Russia Smart Routing whitelist mode is not implemented yet; the existing plan is not a functioning feature.
+
+## Validation
+A GitHub Actions workflow is being added for focused tests and a single Universal APK. Until that run succeeds, this branch is not build-verified. A physical Android install and real VPN/server connection test are also still required.
 
 ## Upstream and licensing
-This project is derived from [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app), release v6.3.0, and retains its GPL-3.0 licensing and notices. SULTAN VPN is an independent branded build, not an official Hiddify release.
-
-## Important
-The APK has not yet been built or device-tested. A successful GitHub Actions run and an Android installation/connection test are still required.
-
-## Product roadmap
-
-See [SULTAN VPN Product & Engineering Improvement Plan](SUL-VPN-2-IMPROVEMENT-PLAN.md) for the source audit, prioritized reliability work, privacy requirements, Android test matrix, and release checklist.
+SULTAN VPN is an independent branded build derived from [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app), and retains the upstream GPL-3.0 licensing and notices. It is not an official Hiddify release.
