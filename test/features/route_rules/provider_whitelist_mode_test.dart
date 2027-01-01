@@ -35,7 +35,7 @@ void main() {
   group('Provider allowlist with Kill Switch', () {
     const directRule = {'name': 'provider-direct', 'enabled': true, 'outbound': 'direct'};
     const proxyRule = {'name': 'provider-proxy', 'enabled': true, 'outbound': 'proxy'};
-    const regionRule = {'name': BuiltinRule.bypassRegion.key, 'enabled': true, 'outbound': 'direct'};
+    const regionRule = {'name': 'builtin:bypassRegion', 'enabled': true, 'outbound': 'direct'};
 
     test('Kill Switch preserves BLOCK fallback and explicit allowlist rules', () {
       final result = ConfigOptionRepository.withKillSwitch({
