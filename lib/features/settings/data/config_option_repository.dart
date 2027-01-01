@@ -104,6 +104,9 @@ abstract class ConfigOptions {
 
   /// Blocks the traffic of a rule whose proxy filter can not be applied (no proxy matches it, or extra security is
   /// on), where it goes through the main proxy otherwise. The user's alone: a subscription can not set it.
+  /// Strict allowlist mode: unmatched traffic is blocked; explicit routing rules remain permitted.
+  static final providerWhitelistMode = PreferencesNotifier.create<bool, bool>("provider-whitelist-mode", false);
+
   static final strictProxyFilter = PreferencesNotifier.create<bool, bool>("strict-proxy-filter", false);
 
   /// Uses Wi-Fi, mobile data and Ethernet at once. Off by default: it spends mobile data while Wi-Fi
