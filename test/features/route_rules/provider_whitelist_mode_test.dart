@@ -54,6 +54,41 @@ void main() {
   });
 
   group('Provider allowlist with Kill Switch', () {
+    test('allowlist BLOCK fallback survives the real profile-to-Kill-Switch composition', () {
+      const explicitDirect = {'name': 'user-direct', 'enabled': true, 'outbound': 'direct'};
+      const explicitProxy = {'name': 'user-proxy', 'enabled': true, 'outbound': 'proxy'};
+      final profileMerged = ConfigOptionRepository.keepOwnProviderWhitelistMode({
+        'default-outbound': DefaultOutbound.direct.key,
+        'region': 'ru',
+        'route-rule': {
+          'rules': [explicitDirect, explicitProxy, regionRule],
+        },
+      }, enabled: true);
+
+      final result = ConfigOptionRepository.withKillSwitch(profileMerged);
+
+      expect(result['default-outbound'], DefaultOutbound.block.key);
+      expect(result['region'], 'other');
+      expect((result['route-rule'] as Map)['rules'], [explicitDirect, explicitProxy]);
+    });
+
+    test('allowlist plus accepted custom routing keeps explicit DIRECT but blocks unmatched traffic', () {
+      const explicitDirect = {'name': 'user-direct', 'enabled': true, 'outbound': 'direct'};
+      final profileMerged = ConfigOptionRepository.keepOwnProviderWhitelistMode({
+        'default-outbound': DefaultOutbound.direct.key,
+        'region': 'ru',
+        'route-rule': {
+          'rules': [explicitDirect, regionRule],
+        },
+      }, enabled: true);
+
+      final result = ConfigOptionRepository.withKillSwitch(profileMerged, customRouting: true);
+
+      expect(result['default-outbound'], DefaultOutbound.block.key);
+      expect(result['region'], 'ru');
+      expect((result['route-rule'] as Map)['rules'], [explicitDirect, regionRule]);
+    });
+
     const directRule = {'name': 'provider-direct', 'enabled': true, 'outbound': 'direct'};
     const proxyRule = {'name': 'provider-proxy', 'enabled': true, 'outbound': 'proxy'};
     const regionRule = {'name': 'builtin:bypassRegion', 'enabled': true, 'outbound': 'direct'};
