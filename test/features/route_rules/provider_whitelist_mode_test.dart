@@ -80,7 +80,7 @@ void main() {
       expect(rules, [directRule, proxyRule]);
     });
 
-    test('custom routing keeps the user's explicit region rule without relaxing BLOCK', () {
+    test("custom routing keeps the user's explicit region rule without relaxing BLOCK", () {
       final result = ConfigOptionRepository.withKillSwitch({
         'default-outbound': DefaultOutbound.block.key,
         'region': 'ru',
