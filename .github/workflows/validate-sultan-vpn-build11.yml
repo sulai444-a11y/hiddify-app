@@ -60,7 +60,7 @@ jobs:
       - name: Test default server health interval
         run: flutter test test/singbox/model/default_proxy_interval_test.dart --reporter expanded
 
-      - name: Test Shadowsocks proxy type recognition
+      - name: Test supported proxy type recognition
         run: flutter test test/singbox/model/shadowsocks_proxy_type_test.dart --reporter expanded
 
       - name: Build and verify one Universal APK
