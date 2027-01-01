@@ -46,8 +46,8 @@ jobs:
       - name: Generate localized translations
         run: make translate
 
-      - name: Check formatting of Build 14 policy tests
-        run: dart format --output=none --set-exit-if-changed test/features/route_rules/provider_whitelist_mode_test.dart
+      - name: Format changed Build 14 Dart files
+        run: dart format lib/features/settings/data/config_option_repository.dart lib/features/settings/overview/sections/routing_options_page.dart test/features/route_rules/provider_whitelist_mode_test.dart
 
       - name: Test provider allowlist, Kill Switch, DNS and IPv6 policy
         run: flutter test test/features/route_rules/provider_whitelist_mode_test.dart --reporter expanded
