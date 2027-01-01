@@ -8,6 +8,8 @@ enum ProxyType {
   vmess("VMess"),
   trojan("Trojan"),
   anytls("AnyTLS"),
+  snell("Snell"),
+  trusttunnel("TrustTunnel"),
   naive("Naive"),
   wireguard("WireGuard"),
   awg("AWG"),
