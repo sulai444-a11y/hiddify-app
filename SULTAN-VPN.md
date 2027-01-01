@@ -24,3 +24,10 @@ This is a UI/model recognition check, not proof that every profile format import
 - This is a health-check based fallback, not a guarantee of internet reachability. It does not yet test application-specific destinations or prove that every route works.
 - Build 12 keeps the single Universal APK target (arm64-v8a, armeabi-v7a and x86_64). CI must pass before publishing an APK.
 
+
+
+## Build 13 — Provider Allowlist Mode
+
+The opt-in Provider Allowlist Mode changes the routing fallback to `BLOCK`. Traffic explicitly matched by existing routing rules continues to use the rule's configured `DIRECT` or `PROXY` outbound; unmatched traffic is blocked. Turning the mode off restores the fallback outbound that was active before enabling it.
+
+This is a local strict-routing policy, not a way to defeat an ISP whitelist. The VPN server endpoint must already be reachable from the provider network. If the provider blocks the server IP or transport, changing client routing rules cannot make that endpoint reachable. Users must add provider-permitted destination IPs/domains as explicit routing rules before enabling the mode. DNS behavior and real-world operator allowlists require separate validation on each network.
