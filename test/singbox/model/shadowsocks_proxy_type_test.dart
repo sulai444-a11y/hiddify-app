@@ -8,6 +8,8 @@ void main() {
       'vmess': ProxyType.vmess,
       'trojan': ProxyType.trojan,
       'anytls': ProxyType.anytls,
+      'snell': ProxyType.snell,
+      'trusttunnel': ProxyType.trusttunnel,
       'naive': ProxyType.naive,
       'wireguard': ProxyType.wireguard,
       'awg': ProxyType.awg,
