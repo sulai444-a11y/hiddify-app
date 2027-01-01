@@ -16,12 +16,12 @@ Build 14 is based on `sultan-vpn-build13-whitelist`. It keeps the Android applic
 | Area | Existing implementation | Build 14 work |
 |---|---|---|
 | Android per-app routing | `features/app_based_routing`, include/exclude modes and region-based auto-selection | Add regression coverage and verify interaction with strict allowlist / kill switch; do not duplicate the UI |
-| Kill Switch | `features/kill_switch`, confirmation flow, TUN-mode enforcement, firewall integration, LAN option | Audit Android lifecycle, reconnect and network-change behavior; add focused tests and device test checklist |
-| IPv6 | `ConfigOptions.ipv6Mode`, default `IPv4 only` | Verify generated core config and leak behavior; expose an explicit safe policy only if current controls are insufficient |
-| DNS | Remote/direct DNS, remote-DNS-only, fake DNS and domain strategies | Add routing/leak regression tests; check DNS behavior while allowlist and kill switch are active |
-| Server selection | Existing auto-selection / lowest strategy and Build 12 health-based failover | Improve observability and test failure/backoff; do not create a second server selector |
+| Kill Switch | `features/kill_switch`, confirmation flow, TUN-mode enforcement, firewall integration, LAN option; widget tests already exist | Audit Android lifecycle, reconnect and network-change behavior; add regression tests for gaps and physical-device checks |
+| IPv6 | `ConfigOptions.ipv6Mode`, default `IPv4 only`; leak-test feature and UI tests exist | Verify generated core config and real IPv6 leak behavior; add tests only for uncovered paths |
+| DNS | Remote/direct DNS, remote-DNS-only, fake DNS and domain strategies; leak-test feature already exists | Extend routing/leak tests for allowlist and kill-switch combinations; verify on device |
+| Server selection | Existing auto-selection / lowest strategy, Build 12 health-based failover, ping/speed/transfer UI and tests | Improve diagnostics and test failure/backoff; do not create a second server selector |
 | Provider allowlist | Build 13 opt-in fallback `BLOCK` with restore of previous outbound | Preserve and test state restoration, explicit DIRECT/PROXY rules and DNS behavior |
-| Restricted networks | Build 11 optional TLS fragmentation / QUIC policy; community transport types already present in the core | Verify pinned-core compatibility; no unsupported protocol toggles or promises |
+| Logs and diagnostics | Existing logs page, log export/download, leak-test UI and network diagnostics | Review secret redaction, add a safe diagnostics bundle only if existing export is insufficient |\n| Statistics | Existing ping, speed and transfer displays/tests | Consolidate connection/session stats only where source data exists; avoid duplicate counters |\n| Restricted networks | Build 11 optional TLS fragmentation / QUIC policy; community transport types already present in the core | Verify pinned-core compatibility; no unsupported protocol toggles or promises |
 
 ## Build 14 implementation work
 
