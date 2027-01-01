@@ -33,6 +33,7 @@ import 'package:hiddify/features/settings/overview/sections/general_page.dart';
 import 'package:hiddify/features/settings/overview/sections/inbound_options_page.dart';
 import 'package:hiddify/features/settings/overview/sections/auto_select_page.dart';
 import 'package:hiddify/features/settings/overview/sections/routing_options_page.dart';
+import 'package:hiddify/features/settings/overview/sections/restricted_network_page.dart';
 import 'package:hiddify/features/settings/overview/sections/subscription_page.dart';
 import 'package:hiddify/features/settings/overview/sections/tls_tricks_page.dart';
 import 'package:hiddify/features/settings/overview/settings_page.dart';
@@ -354,6 +355,15 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                       path: 'inbound-options',
                       pageBuilder: (_, state) =>
                           customTransition(TransitionType.slide, state.pageKey, const InboundOptionsPage()),
+                    ),
+                    GoRoute(
+                      name: 'restrictedNetwork',
+                      path: 'restricted-network',
+                      pageBuilder: (_, state) => customTransition(
+                        TransitionType.slide,
+                        state.pageKey,
+                        const RestrictedNetworkPage(),
+                      ),
                     ),
                     GoRoute(
                       name: 'tlsTricks',
