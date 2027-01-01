@@ -1,6 +1,6 @@
 {
   "common": {
-    "appTitle": "Hiddify",
+    "appTitle": "SULTAN VPN",
     "start": "Начать",
     "version": "Версия",
     "ok": "OK",
@@ -115,7 +115,7 @@
       "tapProfileToSwitch": "Нажмите для выбора профиля"
     },
     "homeWidget": {
-      "openApp": "Открыть Hiddify",
+      "openApp": "Открыть SULTAN VPN",
       "tapAgainToStop": "Нажмите ещё раз, чтобы остановить",
       "actions": {
         "update": "Обновить подписку",
@@ -133,7 +133,7 @@
         "buttons": "Кнопки",
         "buttonsHint": "Отображаются в ряд под виджетом",
         "save": "Сохранить",
-        "noProfiles": "Откройте Hiddify, чтобы профили появились здесь."
+        "noProfiles": "Откройте SULTAN VPN, чтобы профили появились здесь."
       }
     },
     "proxies": {
