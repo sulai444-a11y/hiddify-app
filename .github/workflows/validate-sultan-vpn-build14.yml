@@ -86,6 +86,12 @@ jobs:
               exit 1
             }
           done
+          AAPT="$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          test -n "$AAPT" || { echo "Android aapt was not found"; exit 1; }
+          "$AAPT" dump badging "$UNIVERSAL_APK" | grep -q "^package: name='com.sulvpn.two'" || {
+            echo "APK application ID is not com.sulvpn.two"
+            exit 1
+          }
           cp "$UNIVERSAL_APK" out/SULTAN-VPN-Build-14-Universal.apk
           (cd out && sha256sum SULTAN-VPN-Build-14-Universal.apk | tee SHA256SUMS.txt)
 
