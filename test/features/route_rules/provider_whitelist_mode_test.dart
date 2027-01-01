@@ -114,7 +114,7 @@ void main() {
         'remote-dns-address': dns,
       });
 
-      expect(result['ipv6-mode'], 'ipv4-only');
+      expect(result['ipv6-mode'], 'ipv4_only');
       expect(result['remote-dns-only'], true);
       expect(result['remote-dns-address'], dns);
     });
