@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - sultan-vpn-build12
+  workflow_dispatch:
 
 permissions:
   contents: read
