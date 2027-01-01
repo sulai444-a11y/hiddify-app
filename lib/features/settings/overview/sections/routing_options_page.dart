@@ -767,7 +767,8 @@ class _DefaultOutboundOption extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
     final routing = t.pages.settings.routing;
-    final selected = ref.watch(ConfigOptions.defaultOutbound);
+    final allowlistEnabled = ref.watch(ConfigOptions.providerWhitelistMode);
+    final selected = allowlistEnabled ? DefaultOutbound.block : ref.watch(ConfigOptions.defaultOutbound);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -777,10 +778,10 @@ class _DefaultOutboundOption extends ConsumerWidget {
           helpTitle: routing.defaultOutbound,
           help: routing.defaultOutboundHelp,
           selected: selected,
-          subtitle: selected.describe(t),
-          choices: DefaultOutbound.values,
+          subtitle: allowlistEnabled ? routing.providerWhitelist.description : selected.describe(t),
+          choices: allowlistEnabled ? const [DefaultOutbound.block] : DefaultOutbound.values,
           present: (value) => value.present(t),
-          onSelected: ref.read(ConfigOptions.defaultOutbound.notifier).update,
+          onSelected: allowlistEnabled ? (_) {} : ref.read(ConfigOptions.defaultOutbound.notifier).update,
         ),
       ],
     );
