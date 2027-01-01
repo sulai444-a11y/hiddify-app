@@ -45,6 +45,12 @@ jobs:
           install-deps: true
           generated-code: false
 
+      - name: Generate localized translations
+        run: make translate
+
+      - name: Test Russia Smart Routing rules
+        run: flutter test test/features/route_rules/russia_smart_routing_test.dart --reporter expanded
+
       - name: Test connection health and recovery decisions
         run: flutter test test/features/proxy/connection_health_test.dart --reporter expanded
 
