@@ -1,5 +1,5 @@
 name: hiddify
-description: SUL VPN 2 - multi-protocol VPN client based on Hiddify.
+description: SULTAN VPN - multi-protocol VPN client based on Hiddify.
 publish_to: "none"
 version: 6.3.0+60302
 environment:
