@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/preferences/preferences_provider.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
-import 'package:hiddify/features/profile/data/profile_entity.dart';
+import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -41,7 +41,7 @@ class RestrictedNetworkPage extends ConsumerWidget {
     await ref.read(ConfigOptions.restrictedNetworkMode.notifier).update(enabled);
   }
 
-  Future<void> _addPsiphonProfile(BuildContext context, WidgetRef ref) async {
+  Future<void> _addPsiphonProfile(WidgetRef ref) async {
     final t = ref.read(translationsProvider).requireValue;
     final accepted = await ref.read(dialogNotifierProvider.notifier).showFreeProfileConsent(
       title: t.pages.settings.restrictedNetwork.psiphonTitle,
@@ -86,7 +86,7 @@ class RestrictedNetworkPage extends ConsumerWidget {
             title: Text(t.pages.settings.restrictedNetwork.psiphonTitle),
             subtitle: Text(t.pages.settings.restrictedNetwork.psiphonHint),
             trailing: const Icon(Icons.add_rounded),
-            onTap: () => _addPsiphonProfile(context, ref),
+            onTap: () => _addPsiphonProfile(ref),
           ),
         ],
       ),
