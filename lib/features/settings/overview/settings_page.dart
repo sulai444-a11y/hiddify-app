@@ -168,6 +168,12 @@ class SettingsPage extends HookConsumerWidget {
             namedLocation: context.namedLocation('autoSelect'),
           ),
           SettingsSection(
+            title: t.pages.settings.restrictedNetwork.title,
+            icon: Icons.shield_moon_rounded,
+            subtitle: Text(t.pages.settings.restrictedNetwork.subtitle),
+            namedLocation: context.namedLocation('restrictedNetwork'),
+          ),
+          SettingsSection(
             title: t.pages.settings.routing.title,
             icon: Icons.route_rounded,
             namedLocation: context.namedLocation('routingOptions'),
