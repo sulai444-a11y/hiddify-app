@@ -304,9 +304,10 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
   /// the broader DIRECT rules; unmatched traffic remains on the configured proxy default.
   Future<void> applyRussiaSmartRoutingPreset() async {
     await ref.read(ConfigOptions.region.notifier).update(Region.ru);
+    // Ensure region-only built-ins exist even on a fresh install before writing the preset order.
+    state = _withBuiltins(state);
+    await _updateFile();
     await ref.read(ConfigOptions.defaultOutbound.notifier).update(DefaultOutbound.proxy);
-    // Let the region listener add its built-in rule before arranging the preset.
-    await Future<void>.delayed(Duration.zero);
 
     const order = [
       BuiltinRule.bypassLan,
