@@ -211,3 +211,16 @@ Core возвращает UNKNOWN, OPEN, TLS, UDP, DNS_TUNNEL, CAPTIVE, OFFLINE 
 ### Совместимость с существующим Auto Select
 
 В приложении уже есть `AutoSelectPage` и `MainOutboundsNotifier.chooseAutoMode()`. Существующие варианты `DefaultProxy` управляют выбором группы (например, lowest/balance) и сохраняемым выбором в `Preferences.selectedProxies`; это обычная политика выбора сервера, а не режим сетевого allowlist провайдера. Новая функция не должна молча менять `ConfigOptions.defaultProxy`, сбрасывать пользовательский выбор или перезаписывать `Preferences.autoModeSelectPending`. Если в будущем появится отдельный provider-mode auto-failover, ему нужен собственный явно включаемый state и чёткие правила приоритета относительно ручного выбора и Auto Select.
+
+
+## Первый интеграционный шаг в приложении
+
+Создан отдельный Draft PR #5: `sul-vpn-2-provider-flow` → `sul-vpn-2`.
+
+- После завершения существующей прямой диагностики на `NetworkCheckPage` появляется переход к существующему списку proxy/outbound.
+- Используется текущий маршрут `proxies` и локализованные строки проекта; новый сканер и новый экран не создаются.
+- Существующая подсказка приложения объясняет, что для отображения proxy нужен работающий VPN-сервис.
+- Добавлен widget-тест маршрутизации и отдельный GitHub Actions workflow для теста страницы и Android debug APK.
+- Это UX-связка, а не диагностика конкретного endpoint: она не меняет конфигурацию, Auto Select, Smart Routing или выбор сервера и не включает failover.
+
+PR: https://github.com/sulai444-a11y/hiddify-app/pull/5. На момент обновления workflow запущен, но результат ещё не подтверждён.
