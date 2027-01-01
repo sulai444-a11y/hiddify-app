@@ -21,7 +21,9 @@ Build 14 is based on `sultan-vpn-build13-whitelist`. It keeps the Android applic
 | DNS | Remote/direct DNS, remote-DNS-only, fake DNS and domain strategies; leak-test feature already exists | Extend routing/leak tests for allowlist and kill-switch combinations; verify on device |
 | Server selection | Existing auto-selection / lowest strategy, Build 12 health-based failover, ping/speed/transfer UI and tests | Improve diagnostics and test failure/backoff; do not create a second server selector |
 | Provider allowlist | Build 13 opt-in fallback `BLOCK` with restore of previous outbound | Preserve and test state restoration, explicit DIRECT/PROXY rules and DNS behavior |
-| Logs and diagnostics | Existing logs page, log export/download, leak-test UI and network diagnostics | Review secret redaction, add a safe diagnostics bundle only if existing export is insufficient |\n| Statistics | Existing ping, speed and transfer displays/tests | Consolidate connection/session stats only where source data exists; avoid duplicate counters |\n| Restricted networks | Build 11 optional TLS fragmentation / QUIC policy; community transport types already present in the core | Verify pinned-core compatibility; no unsupported protocol toggles or promises |
+| Logs and diagnostics | Existing logs page, log export/download, leak-test UI and network diagnostics | Review secret redaction, add a safe diagnostics bundle only if existing export is insufficient |
+| Statistics | Existing ping, speed and transfer displays/tests | Consolidate connection/session stats only where source data exists; avoid duplicate counters |
+| Restricted networks | Build 11 optional TLS fragmentation / QUIC policy; community transport types already present in the core | Verify pinned-core compatibility; no unsupported protocol toggles or promises |
 
 ## Build 14 implementation work
 
@@ -43,9 +45,9 @@ Build 14 is based on `sultan-vpn-build13-whitelist`. It keeps the Android applic
 - Avoid frequent background probing that drains battery or mobile data.
 
 ### 4. Statistics, logs and profile tools
-- Present live upload/download rates, session totals, selected server/protocol and latency using existing core data where available.
-- Add exportable diagnostics with secrets, keys, subscription URLs and identifying tokens redacted.
-- Add settings/routing export and import with validation and safe defaults. Never export secrets by default.
+- Audit existing speed, ping, transfer, logs and network-diagnostics screens; close gaps in session totals and selected server/protocol visibility rather than duplicating existing widgets.
+- Audit log download/export for secrets, keys, subscription URLs and identifying tokens; redact them from any new diagnostics bundle.
+- Extend existing routing-rule import/export and add settings backup only if no safe equivalent exists; validate imported values and never export secrets by default.
 
 ### 5. Restricted-network transport audit
 - Audit the pinned Hiddify Core `6.4.0+60400` and the app's actual import/config generation paths for AmneziaWG, XHTTP, MASQUE, DNSTT, MasterDNS and related transports.
