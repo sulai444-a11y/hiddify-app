@@ -7,6 +7,7 @@ import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/region.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
+import 'package:hiddify/core/preferences/preferences_provider.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/shimmer_skeleton.dart';
 import 'package:hiddify/features/app_based_routing/data/auto_selection_repository.dart';
@@ -88,6 +89,7 @@ class RoutingOptionsPage extends HookConsumerWidget {
             // native, so it applies before every rule
             if (PlatformUtils.isAndroid) const _AppBasedRoutingSection(),
             const _RussiaSmartRoutingPreset(),
+            const _ProviderWhitelistMode(),
             const _PinnedOptions(),
           ],
         ),
@@ -262,6 +264,52 @@ class _AppBasedRoutingSection extends ConsumerWidget {
           const Divider(height: 3, thickness: 3),
         ],
       ),
+    );
+  }
+}
+
+
+class _ProviderWhitelistMode extends ConsumerWidget {
+  const _ProviderWhitelistMode();
+
+  static const _previousOutboundKey = 'provider-whitelist-previous-outbound';
+
+  Future<void> _setEnabled(WidgetRef ref, bool enabled) async {
+    final preferences = ref.read(sharedPreferencesProvider).requireValue;
+    if (enabled) {
+      final current = ref.read(ConfigOptions.defaultOutbound);
+      await preferences.setString(_previousOutboundKey, current.key);
+      await ref.read(ConfigOptions.defaultOutbound.notifier).update(DefaultOutbound.block);
+    } else {
+      final previous = preferences.getString(_previousOutboundKey);
+      if (previous != null) {
+        await ref.read(ConfigOptions.defaultOutbound.notifier).update(DefaultOutbound.fromKey(previous));
+      }
+      await preferences.remove(_previousOutboundKey);
+    }
+    await ref.read(ConfigOptions.providerWhitelistMode.notifier).update(enabled);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsProvider).requireValue;
+    final enabled = ref.watch(ConfigOptions.providerWhitelistMode);
+    return Column(
+      children: [
+        SwitchListTile.adaptive(
+          secondary: const Icon(Icons.rule_rounded),
+          title: Text(t.pages.settings.routing.providerWhitelist.title),
+          subtitle: Text(t.pages.settings.routing.providerWhitelist.description),
+          value: enabled,
+          onChanged: (value) => _setEnabled(ref, value),
+        ),
+        if (enabled)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: Text(t.pages.settings.routing.providerWhitelist.warning),
+          ),
+        const Divider(height: 1),
+      ],
     );
   }
 }
