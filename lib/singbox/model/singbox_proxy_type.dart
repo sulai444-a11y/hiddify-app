@@ -7,6 +7,7 @@ enum ProxyType {
   shadowsocks("Shadowsocks"),
   vmess("VMess"),
   trojan("Trojan"),
+  anytls("AnyTLS"),
   naive("Naive"),
   wireguard("WireGuard"),
   awg("AWG"),
