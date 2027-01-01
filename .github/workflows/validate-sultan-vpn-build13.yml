@@ -48,6 +48,9 @@ jobs:
       - name: Generate localized translations
         run: make translate
 
+      - name: Test provider allowlist routing policy
+        run: flutter test test/features/route_rules/provider_whitelist_mode_test.dart --reporter expanded
+
       - name: Test connection health and recovery decisions
         run: flutter test test/features/proxy/connection_health_test.dart --reporter expanded
 
