@@ -53,13 +53,16 @@ jobs:
         run: make translate
 
       - name: Format changed Build 14 Dart files
-        run: dart format lib/features/settings/data/config_option_repository.dart lib/features/settings/overview/sections/routing_options_page.dart test/features/route_rules/provider_whitelist_mode_test.dart lib/features/log/data/log_export_sanitizer.dart lib/features/log/overview/logs_modals.dart test/features/log/data/log_export_sanitizer_test.dart
+        run: dart format lib/features/settings/data/config_option_repository.dart lib/features/settings/overview/sections/routing_options_page.dart test/features/route_rules/provider_whitelist_mode_test.dart lib/features/log/data/log_export_sanitizer.dart lib/features/log/overview/logs_modals.dart test/features/log/data/log_export_sanitizer_test.dart lib/features/network_check/widget/network_check_page.dart test/features/network_check/network_check_page_test.dart
 
       - name: Static analysis for changed Build 14 Dart files
         run: flutter analyze --no-pub lib/features/settings/data/config_option_repository.dart lib/features/settings/overview/sections/routing_options_page.dart test/features/route_rules/provider_whitelist_mode_test.dart lib/features/log/data/log_export_sanitizer.dart lib/features/log/overview/logs_modals.dart test/features/log/data/log_export_sanitizer_test.dart
 
       - name: Test sanitized log exports
         run: flutter test test/features/log/data/log_export_sanitizer_test.dart --reporter expanded
+
+      - name: Test network diagnostics navigation to proxy list
+        run: flutter test test/features/network_check/network_check_page_test.dart --reporter expanded
 
       - name: Test provider allowlist, Kill Switch, DNS and IPv6 policy
         run: flutter test test/features/route_rules/provider_whitelist_mode_test.dart --reporter expanded
