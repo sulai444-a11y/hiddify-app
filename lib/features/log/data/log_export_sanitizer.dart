@@ -9,7 +9,7 @@ Future<File> createSanitizedLogExport(File source) async {
   final content = utf8.decode(await source.readAsBytes(), allowMalformed: true);
   final sanitized = scrubReportText(content).replaceAllMapped(
     RegExp(
-      r'''\\b((?:proxy-)?authorization\\s*[:=]\\s*)(?:bearer|basic)\\s+[^\\s"',;}]+''',
+      r'''\b((?:proxy-)?authorization\s*[:=]\s*)(?:bearer|basic)\s+[^\s"',;}]+''',
       caseSensitive: false,
     ),
     (match) => '${match[1]}<redacted>',
