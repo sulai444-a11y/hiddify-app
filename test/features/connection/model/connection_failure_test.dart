@@ -143,4 +143,18 @@ void main() {
     final t = TranslationsEn();
     expect(ConnectionFailure.missingConfig(t).present(t).message, t.errors.singbox.missingConfig);
   });
+  test('unexpected connection failures redact profile links and credentials', () {
+    final failure = ConnectionFailure.unexpected(
+      'failed to connect vless://12345678-1234-1234-1234-123456789abc@example.com:443 '
+      'token=super-secret-value',
+    );
+
+    final message = failure.present(TranslationsEn()).message!;
+
+    expect(message, isNot(contains('12345678-1234-1234-1234-123456789abc')));
+    expect(message, isNot(contains('example.com')));
+    expect(message, isNot(contains('super-secret-value')));
+    expect(message, contains('<link>'));
+    expect(message, contains('<redacted>'));
+  });
 }
