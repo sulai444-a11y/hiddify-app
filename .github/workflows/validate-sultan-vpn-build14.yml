@@ -1,0 +1,113 @@
+name: Validate SULTAN VPN Build 14
+
+on:
+  push:
+    branches:
+      - sultan-vpn-build14
+      - sultan-vpn-build14-log-scrub
+  pull_request:
+    branches:
+      - sultan-vpn-build14
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sultan-vpn-build14-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CHANNEL: prod
+    steps:
+      - name: Checkout SULTAN VPN Build 14
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ""
+
+      - name: Install pinned Android NDK
+        run: yes | sdkmanager --install "ndk;28.2.13676358"
+
+      - name: Prepare Flutter, Android dependencies and Hiddify Core
+        uses: ./.github/actions/setup-flutter
+        with:
+          platform: android-apk
+          install-deps: true
+          generated-code: false
+
+      - name: Generate localized translations
+        run: make translate
+
+      - name: Format changed Build 14 Dart files
+        run: dart format lib/features/settings/data/config_option_repository.dart lib/features/settings/overview/sections/routing_options_page.dart test/features/route_rules/provider_whitelist_mode_test.dart lib/features/log/data/log_export_sanitizer.dart lib/features/log/overview/logs_modals.dart test/features/log/data/log_export_sanitizer_test.dart
+
+      - name: Static analysis for changed Build 14 Dart files
+        run: flutter analyze --no-pub lib/features/settings/data/config_option_repository.dart lib/features/settings/overview/sections/routing_options_page.dart test/features/route_rules/provider_whitelist_mode_test.dart lib/features/log/data/log_export_sanitizer.dart lib/features/log/overview/logs_modals.dart test/features/log/data/log_export_sanitizer_test.dart
+
+      - name: Test sanitized log exports
+        run: flutter test test/features/log/data/log_export_sanitizer_test.dart --reporter expanded
+
+      - name: Test provider allowlist, Kill Switch, DNS and IPv6 policy
+        run: flutter test test/features/route_rules/provider_whitelist_mode_test.dart --reporter expanded
+
+      - name: Test DNS and IPv6 leak diagnostics
+        run: flutter test test/features/leak_test/leak_test_test.dart --reporter expanded
+
+      - name: Test leak diagnostics lifecycle
+        run: flutter test test/features/leak_test/leak_test_page_test.dart --reporter expanded
+
+      - name: Test Kill Switch controls
+        run: flutter test test/features/kill_switch/kill_switch_section_test.dart --reporter expanded
+
+      - name: Test per-app routing backup and secret-safe parsing
+        run: flutter test test/features/app_based_routing/model/per_app_proxy_backup_test.dart --reporter expanded
+
+      - name: Test per-app routing data behavior
+        run: flutter test test/features/app_based_routing/data/app_proxy_data_source_test.dart --reporter expanded
+
+      - name: Test Smart Connect health and recovery decisions
+        run: flutter test test/features/proxy/connection_health_test.dart --reporter expanded
+
+      - name: Build and verify one Universal APK
+        run: |
+          set -euo pipefail
+          make android-apk-release
+          mkdir -p out
+          UNIVERSAL_APK="$(find build/app/outputs -type f -iname '*universal*.apk' | head -n 1)"
+          test -n "$UNIVERSAL_APK" || { echo "Universal APK was not produced"; exit 1; }
+          for ABI in arm64-v8a armeabi-v7a x86_64; do
+            unzip -Z1 "$UNIVERSAL_APK" | grep -q "^lib/$ABI/" || {
+              echo "Universal APK is missing ABI: $ABI"
+              exit 1
+            }
+          done
+          AAPT="$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          test -n "$AAPT" || { echo "Android aapt was not found"; exit 1; }
+          "$AAPT" dump badging "$UNIVERSAL_APK" | grep -q "^package: name='com.sulvpn.two'" || {
+            echo "APK application ID is not com.sulvpn.two"
+            exit 1
+          }
+          cp "$UNIVERSAL_APK" out/SULTAN-VPN-Build-14-Universal.apk
+          (cd out && sha256sum SULTAN-VPN-Build-14-Universal.apk | tee SHA256SUMS.txt)
+
+      - name: Upload the Universal APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SULTAN-VPN-Build-14-Universal
+          path: out/
+          retention-days: 14

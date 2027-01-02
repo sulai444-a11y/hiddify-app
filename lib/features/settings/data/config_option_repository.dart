@@ -105,7 +105,8 @@ abstract class ConfigOptions {
   /// Blocks the traffic of a rule whose proxy filter can not be applied (no proxy matches it, or extra security is
   /// on), where it goes through the main proxy otherwise. The user's alone: a subscription can not set it.
   /// Strict allowlist mode: unmatched traffic is blocked; explicit routing rules remain permitted.
-  static final providerWhitelistMode = PreferencesNotifier.create<bool, bool>("provider-whitelist-mode", false);
+  static const providerWhitelistModeKey = "provider-whitelist-mode";
+  static final providerWhitelistMode = PreferencesNotifier.create<bool, bool>(providerWhitelistModeKey, false);
 
   static final strictProxyFilter = PreferencesNotifier.create<bool, bool>("strict-proxy-filter", false);
 
@@ -1124,8 +1125,12 @@ class ConfigOptionRepository with ExceptionHandler, InfraLogger {
               ProfileParser.applyProfileOverride(options.toJson(), profileOverride),
             ),
           );
-          // a profile does not undo the kill switch, nor turn it or its firewall on or off
-          final kept = keepOwnBlockQuic(own, keepOwnKillSwitch(own, merged));
+          // A profile must not turn off the user's strict provider allowlist by changing the fallback.
+          // Like Kill Switch, this is a local security choice, not a subscription-controlled option.
+          final kept = keepOwnProviderWhitelistMode(
+            keepOwnBlockQuic(own, keepOwnKillSwitch(own, merged)),
+            enabled: preferences.getBool(ConfigOptions.providerWhitelistModeKey) ?? false,
+          );
           return SingboxConfigOption.fromJson(
             _killSwitch() && PlatformUtils.hasVpn
                 ? withKillSwitch(kept, customRouting: _killSwitchCustomRouting(), applePush: _killSwitchApplePush())
@@ -1142,6 +1147,13 @@ class ConfigOptionRepository with ExceptionHandler, InfraLogger {
     ...merged,
     for (final key in const ['kill-switch', 'kill-switch-allow-lan', 'kill-switch-firewall']) key: own[key],
   };
+
+  /// A subscription must not relax the user's strict provider allowlist by overriding the fallback.
+  @visibleForTesting
+  static Map<String, dynamic> keepOwnProviderWhitelistMode(
+    Map<String, dynamic> merged, {
+    required bool enabled,
+  }) => enabled ? {...merged, 'default-outbound': DefaultOutbound.block.key} : merged;
 
   /// Block QUIC is the user's switch; a subscription's `block-quic: false` header turns it off for its
   /// servers, and nothing a subscription sends turns it on against the user.
