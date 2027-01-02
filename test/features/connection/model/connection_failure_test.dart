@@ -127,7 +127,7 @@ void main() {
   });
 
   test('a missing config that could not be downloaded again says why the download failed (#2811)', () {
-    final t = TranslationsEn();
+    const t = TranslationsEn();
     final failure = ConnectionFailure.missingConfig(t, const ProfileFailure.download(DownloadProblem.reset));
     final message = failure.present(t).message!;
 
@@ -148,7 +148,7 @@ void main() {
       'token=super-secret-value',
     );
 
-    final message = failure.present(TranslationsEn()).message!;
+    final message = failure.present(const TranslationsEn()).message!;
 
     expect(message, isNot(contains('12345678-1234-1234-1234-123456789abc')));
     expect(message, isNot(contains('example.com')));
