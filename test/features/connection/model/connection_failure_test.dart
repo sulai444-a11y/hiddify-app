@@ -118,8 +118,8 @@ void main() {
       for (final message in [
         '${step}mixed[app-in]: listen tcp 127.0.0.1:28080: $reserved',
         '${step}direct[dns-in]: listen tcp 127.0.0.1:12337: $reserved',
-        '${step}mixed[mixed-in10.0.0.1]: listen tcp 10.0.0.1:12334: bind: The requested address is not valid in its '
-            'context.',
+        ('${step}mixed[mixed-in10.0.0.1]: listen tcp 10.0.0.1:12334: bind: The requested address is not valid in its '
+            'context.'),
       ]) {
         expect(ofStatus(message), isA<UnexpectedConnectionFailure>());
         expect(ofStart(message), isA<UnexpectedConnectionFailure>());
@@ -140,7 +140,7 @@ void main() {
   });
 
   test('a missing config with no download behind it keeps the plain message', () {
-    final t = TranslationsEn();
+    const t = TranslationsEn();
     expect(ConnectionFailure.missingConfig(t).present(t).message, t.errors.singbox.missingConfig);
   });
   test('unexpected connection failures redact profile links and credentials', () {
