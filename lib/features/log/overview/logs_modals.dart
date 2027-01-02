@@ -10,7 +10,9 @@ import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/router/go_router/go_router_notifier.dart';
+import 'package:hiddify/features/crash_report/data/report_scrub.dart';
 import 'package:hiddify/features/log/data/log_data_providers.dart';
+import 'package:hiddify/features/log/data/log_export_sanitizer.dart';
 import 'package:hiddify/features/log/data/log_path_resolver.dart';
 import 'package:hiddify/features/log/overview/download_to_phone_dialog.dart';
 import 'package:hiddify/features/log/overview/logs_overview_notifier.dart';
@@ -72,7 +74,7 @@ class LogsShareModal extends ConsumerWidget {
               subtitle: Text(subtitle),
               onTap: () async {
                 Navigator.of(context).pop();
-                await saveFileAs(file, t: t, notifications: notifications);
+                await saveFileAs(file, t: t, notifications: notifications, sanitizeText: true);
               },
             ),
           // everything at once, as the crash dialog sends it: reports, logs, goroutines, the app's
@@ -196,7 +198,7 @@ Future<void> _copyLines(
   required Translations t,
   required InAppNotificationController notifications,
 }) async {
-  final text = records.map(formatRecord).join('\n');
+  final text = scrubReportText(records.map(formatRecord).join('\n'));
 
   try {
     await Clipboard.setData(ClipboardData(text: text));
@@ -215,7 +217,8 @@ Future<void> _exportLines(
 }) async {
   final target = paths.appExportFile();
 
-  await writeLinesToFile(target.path, records.map(formatRecord));
+  final text = scrubReportText(records.map(formatRecord).join('\n'));
+  await writeLinesToFile(target.path, [text]);
   await saveFileAs(target, t: t, notifications: notifications);
 }
 
@@ -229,7 +232,10 @@ Future<bool> saveFileAs(
   required InAppNotificationController notifications,
   bool saveOnPhone = false,
   String mimeType = 'application/octet-stream',
+  bool sanitizeText = false,
 }) async {
+  final exportFile = sanitizeText ? await createSanitizedLogExport(file) : file;
+
   // a TV has no share sheet to speak of: a phone on the same Wi-Fi downloads it from a QR code
   if (await isAndroidTelevision()) {
     final context = rootNavKey.currentContext;
@@ -237,21 +243,21 @@ Future<bool> saveFileAs(
     return await Navigator.of(context).push<bool>(
           DialogRoute(
             context: context,
-            builder: (_) => DownloadToPhoneDialog(file: file),
+            builder: (_) => DownloadToPhoneDialog(file: exportFile),
           ),
         ) ??
         false;
   }
   if (!PlatformUtils.isDesktop && !saveOnPhone) {
-    return UriUtils.tryShareOrLaunchFile(Uri.parse(file.path));
+    return UriUtils.tryShareOrLaunchFile(Uri.parse(exportFile.path));
   }
 
   // Since file_picker 12 saveFile writes the bytes itself, on every platform, and a cancelled
   // dialog gives null. The type names the file's extension in Android's picker.
   try {
     final saved = await FilePicker.saveFile(
-      fileName: file.uri.pathSegments.last,
-      bytes: await file.readAsBytes(),
+      fileName: exportFile.uri.pathSegments.last,
+      bytes: await exportFile.readAsBytes(),
       mimeType: mimeType,
     );
     if (saved == null) return false;
