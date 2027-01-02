@@ -88,6 +88,34 @@ jobs:
       - name: Test Smart Connect health and recovery decisions
         run: flutter test test/features/proxy/connection_health_test.dart --reporter expanded
 
+      # Configure a stable release identity only when repository secrets are present.
+      # Fork PRs intentionally fall back to the CI debug key because GitHub withholds secrets.
+      - name: Configure Android release signing from GitHub Secrets
+        if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+        env:
+          SULTAN_ANDROID_KEYSTORE_BASE64: ${{ secrets.SULTAN_ANDROID_KEYSTORE_BASE64 }}
+          SULTAN_ANDROID_STORE_PASSWORD: ${{ secrets.SULTAN_ANDROID_STORE_PASSWORD }}
+          SULTAN_ANDROID_KEY_PASSWORD: ${{ secrets.SULTAN_ANDROID_KEY_PASSWORD }}
+          SULTAN_ANDROID_KEY_ALIAS: ${{ secrets.SULTAN_ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SULTAN_ANDROID_KEYSTORE_BASE64:-}" ] || \\
+             [ -z "${SULTAN_ANDROID_STORE_PASSWORD:-}" ] || \\
+             [ -z "${SULTAN_ANDROID_KEY_PASSWORD:-}" ] || \\
+             [ -z "${SULTAN_ANDROID_KEY_ALIAS:-}" ]; then
+            echo "::warning::Android signing secrets are incomplete; this validation build will use the ephemeral CI debug key."
+            exit 0
+          fi
+          umask 077
+          printf '%s' "$SULTAN_ANDROID_KEYSTORE_BASE64" | base64 --decode > android/sultan-upload.jks
+          {
+            printf 'storePassword=%s\\n' "$SULTAN_ANDROID_STORE_PASSWORD"
+            printf 'keyPassword=%s\\n' "$SULTAN_ANDROID_KEY_PASSWORD"
+            printf 'keyAlias=%s\\n' "$SULTAN_ANDROID_KEY_ALIAS"
+            printf 'storeFile=../sultan-upload.jks\\n'
+          } > android/key.properties
+          echo "Stable Android signing configuration created (secret values are not printed)."
+
       - name: Build and verify one Universal APK
         run: |
           set -euo pipefail
