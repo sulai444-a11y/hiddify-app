@@ -4,10 +4,9 @@ on:
   push:
     branches:
       - sultan-vpn-build15
-      - sultan-vpn-build15
   pull_request:
     branches:
-      - sultan-vpn-build15
+      - sultan-vpn-build14-log-scrub
   workflow_dispatch:
 
 permissions:
