@@ -148,7 +148,7 @@ void main() {
       'token=super-secret-value',
     );
 
-    final message = failure.present(const TranslationsEn()).message!;
+    final message = failure.present(TranslationsEn()).message!;
 
     expect(message, isNot(contains('12345678-1234-1234-1234-123456789abc')));
     expect(message, isNot(contains('example.com')));
