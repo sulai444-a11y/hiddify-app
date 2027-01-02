@@ -17,6 +17,8 @@ ip 192.0.2.10 and 2001:db8::1
 id 123e4567-e89b-12d3-a456-426614174000
 email admin@example.org
 auth_token=abc123
+Authorization: Bearer bearer-secret-value
+proxy-authorization: Basic dXNlcjpwYXNz
 ''';
     await source.writeAsString(original);
 
@@ -36,6 +38,8 @@ auth_token=abc123
       'admin@example.org',
       'top-secret',
       'abc123',
+      'bearer-secret-value',
+      'dXNlcjpwYXNz',
     ]) {
       expect(exportedText, isNot(contains(secret)), reason: 'Leaked: $secret');
     }
