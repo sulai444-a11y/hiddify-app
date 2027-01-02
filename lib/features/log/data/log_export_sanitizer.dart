@@ -7,7 +7,14 @@ import 'package:hiddify/features/crash_report/data/report_scrub.dart';
 /// The original diagnostic file remains untouched for local troubleshooting.
 Future<File> createSanitizedLogExport(File source) async {
   final content = utf8.decode(await source.readAsBytes(), allowMalformed: true);
+  final sanitized = scrubReportText(content).replaceAllMapped(
+    RegExp(
+      r'''\\b((?:proxy-)?authorization\\s*[:=]\\s*)(?:bearer|basic)\\s+[^\\s"',;}]+''',
+      caseSensitive: false,
+    ),
+    (match) => '${match[1]}<redacted>',
+  );
   final target = File('${source.path}.sanitized.txt');
-  await target.writeAsString(scrubReportText(content), flush: true);
+  await target.writeAsString(sanitized, flush: true);
   return target;
 }
