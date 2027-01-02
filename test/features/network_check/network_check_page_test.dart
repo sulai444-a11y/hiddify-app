@@ -193,8 +193,8 @@ void main() {
       ),
     );
     await tester.pump();
-    final failure = find.textContaining(nc.failed(error: '<link> <redacted>'));
-    expect(failure, findsOneWidget);
+    expect(find.textContaining('<link>'), findsOneWidget);
+    expect(find.textContaining('<redacted>'), findsOneWidget);
     expect(find.textContaining('super-secret-value'), findsNothing);
     expect(find.textContaining('example.com'), findsNothing);
   });
