@@ -127,7 +127,7 @@ void main() {
   });
 
   test('a missing config that could not be downloaded again says why the download failed (#2811)', () {
-    const t = TranslationsEn();
+    final t = TranslationsEn();
     final failure = ConnectionFailure.missingConfig(t, const ProfileFailure.download(DownloadProblem.reset));
     final message = failure.present(t).message!;
 
@@ -139,11 +139,11 @@ void main() {
   });
 
   test('a missing config with no download behind it keeps the plain message', () {
-    const t = TranslationsEn();
+    final t = TranslationsEn();
     expect(ConnectionFailure.missingConfig(t).present(t).message, t.errors.singbox.missingConfig);
   });
   test('unexpected connection failures redact profile links and credentials', () {
-    const failure = ConnectionFailure.unexpected(
+    final failure = ConnectionFailure.unexpected(
       'failed to connect vless://12345678-1234-1234-1234-123456789abc@example.com:443 '
       'token=super-secret-value',
     );
