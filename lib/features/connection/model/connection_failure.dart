@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/failures.dart';
+import 'package:hiddify/features/crash_report/data/report_scrub.dart';
 import 'package:hiddify/features/route_rules/model/rule_dns.dart';
 import 'package:hiddify/features/route_rules/notifier/rule_notifier.dart';
 import 'package:hiddify/features/settings/model/config_option_failure.dart';
@@ -117,7 +118,7 @@ sealed class ConnectionFailure with _$ConnectionFailure, Failure {
     return switch (this) {
       UnexpectedConnectionFailure(:final error) when error != null => (
         type: t.errors.connectivity.unexpected,
-        message: "$error",
+        message: scrubReportText("$error"),
       ),
       UnexpectedConnectionFailure() => (type: t.errors.connectivity.unexpected, message: null),
       MissingVpnPermission(:final message) => (type: t.errors.connectivity.missingVpnPermission, message: message),
