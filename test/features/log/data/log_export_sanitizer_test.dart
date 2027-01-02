@@ -9,7 +9,15 @@ void main() {
     addTearDown(() => directory.delete(recursive: true));
 
     final source = File('${directory.path}/app.log');
-    const original = 'connect vless://user:secret@example.com:443 and 192.0.2.10';
+    const original = '''
+connect vless://user:secret@example.com:443
+host vpn.example.com
+url https://control.example.net/api?token=top-secret
+ip 192.0.2.10 and 2001:db8::1
+id 123e4567-e89b-12d3-a456-426614174000
+email admin@example.org
+auth_token=abc123
+''';
     await source.writeAsString(original);
 
     final exported = await createSanitizedLogExport(source);
@@ -17,9 +25,31 @@ void main() {
 
     expect(exported.path, isNot(source.path));
     expect(await source.readAsString(), original);
-    expect(exportedText, contains('<link>'));
-    expect(exportedText, contains('<ipv4>'));
-    expect(exportedText, isNot(contains('user:secret')));
-    expect(exportedText, isNot(contains('192.0.2.10')));
+
+    for (final secret in [
+      'user:secret',
+      'vpn.example.com',
+      'control.example.net',
+      '192.0.2.10',
+      '2001:db8::1',
+      '123e4567-e89b-12d3-a456-426614174000',
+      'admin@example.org',
+      'top-secret',
+      'abc123',
+    ]) {
+      expect(exportedText, isNot(contains(secret)), reason: 'Leaked: $secret');
+    }
+
+    for (final marker in [
+      '<link>',
+      '<domain>.com',
+      '<ipv4>',
+      '<ipv6>',
+      '<uuid>',
+      '<email>',
+      '<redacted>',
+    ]) {
+      expect(exportedText, contains(marker), reason: 'Missing marker: $marker');
+    }
   });
 }
