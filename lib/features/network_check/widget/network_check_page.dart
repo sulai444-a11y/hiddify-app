@@ -265,10 +265,10 @@ class _CheckTile extends ConsumerWidget {
             dense: true,
             contentPadding: EdgeInsets.zero,
             leading: _StatusIcon(status: target.status, size: 18),
-            title: Text(target.name, textDirection: TextDirection.ltr),
+            title: Text(scrubReportText(target.name), textDirection: TextDirection.ltr),
             subtitle: target.detail.isEmpty
                 ? null
-                : Text(target.detail, textDirection: TextDirection.ltr, style: theme.textTheme.bodySmall),
+                : Text(scrubReportText(target.detail), textDirection: TextDirection.ltr, style: theme.textTheme.bodySmall),
             trailing: target.status == NetworkCheckStatus.NETWORK_CHECK_STATUS_CHECKING
                 ? null
                 : Text(nc.time(ms: target.durationMs.toInt()), style: theme.textTheme.bodySmall),
