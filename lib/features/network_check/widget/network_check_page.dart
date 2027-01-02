@@ -32,7 +32,7 @@ class NetworkCheckPage extends HookConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     final nc = t.pages.networkCheck;
     final status = ref.watch(connectionNotifierProvider).value;
-    final disconnected = status?.isDisconnected ?? true;
+    final disconnected = status?.isDisconnected == true;
     // the check runs once asked, and again for each "check again"
     final started = useState(false);
     final check = started.value && disconnected ? ref.watch(networkCheckProvider) : null;
