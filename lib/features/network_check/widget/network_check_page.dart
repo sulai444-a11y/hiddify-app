@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/theme/theme_extensions.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
+import 'package:hiddify/features/crash_report/data/report_scrub.dart';
 import 'package:hiddify/features/network_check/notifier/network_check_provider.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -73,7 +74,7 @@ class NetworkCheckPage extends HookConsumerWidget {
                 const Gap(12),
                 _Notice(
                   icon: Icons.error_outline_rounded,
-                  text: nc.failed(error: '${check.error}'),
+                  text: nc.failed(error: scrubReportText('${check.error}')),
                 ),
               ],
               if (report != null) ...[
