@@ -38,7 +38,7 @@ Never include subscription URLs, UUIDs, passwords, private keys, or full unredac
 - Keep normal mode as the default. Any restrictive-network preset remains explicit and reversible.
 - Do not force IPv6 off, change DNS, lower MTU, or block QUIC globally without evidence from the operator test matrix.
 - Distinguish a failed generic probe from an unreachable VPN endpoint and from a server-side authentication/configuration failure.
-- Scrub unexpected connection-failure details before showing them in the UI, including failures from the generic Network Check: profile links, hostnames, IP addresses, UUIDs, and credential-like values must not be exposed. Keep the original local diagnostic logs available to the existing sanitized-export flow; do not treat a redacted message as a root-cause diagnosis.
+- Scrub unexpected connection-failure details before showing them in the UI, including failures from the generic Network Check: target names and per-target failure details must hide profile links, hostnames, IP addresses, UUIDs, and credential-like values. Keep the original local diagnostic logs available to the existing sanitized-export flow; do not treat a redacted message as a root-cause diagnosis.
 - Preserve Kill Switch behavior during retries and failover.
 - Make retries bounded, cancellable, and visible; avoid rapid server-switch loops.
 - Do not claim Rostelecom or Yota compatibility until the same Universal APK has been tested on those real access networks.
