@@ -14,12 +14,17 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _FakeConnection extends ConnectionNotifier {
-  _FakeConnection(this.status);
+  _FakeConnection(this.status, {this.emitStatus = true});
   final ConnectionStatus status;
+  final bool emitStatus;
 
   @override
   Stream<ConnectionStatus> build() async* {
-    yield status;
+    if (emitStatus) {
+      yield status;
+    } else {
+      await Completer<void>().future;
+    }
   }
 }
 
@@ -34,6 +39,7 @@ void main() {
   Future<Translations> show(
     WidgetTester tester, {
     ConnectionStatus status = const ConnectionStatus.disconnected(),
+    bool connectionLoading = false,
   }) async {
     reports = StreamController<NetworkCheckReport>.broadcast();
     addTearDown(reports.close);
@@ -41,7 +47,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         translationsProvider.overrideWith((ref) => AppLocale.en.build()),
-        connectionNotifierProvider.overrideWith(() => _FakeConnection(status)),
+        connectionNotifierProvider.overrideWith(() => _FakeConnection(status, emitStatus: !connectionLoading)),
         networkCheckProvider.overrideWith((ref) {
           runs++;
           return reports.stream;
@@ -176,6 +182,14 @@ void main() {
     });
   }
 
+  testWidgets('while connection status is loading the check stays disabled', (tester) async {
+    final t = await show(tester, connectionLoading: true);
+    final nc = t.pages.networkCheck;
+    expect(find.text(nc.disconnectFirst), findsOneWidget);
+    expect(tester.widget<FilledButton>(find.byWidgetPredicate((w) => w is FilledButton)).onPressed, isNull);
+    expect(runs, 0);
+  });
+
   testWidgets('while connected the check does not run', (tester) async {
     final t = await show(tester, status: const ConnectionStatus.connected());
     final nc = t.pages.networkCheck;
@@ -184,3 +198,4 @@ void main() {
     expect(runs, 0);
   });
 }
+
