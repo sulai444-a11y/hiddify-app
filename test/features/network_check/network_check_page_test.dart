@@ -199,6 +199,42 @@ void main() {
     expect(find.textContaining('example.com'), findsNothing);
   });
 
+  testWidgets('network check target names and failure details redact hosts, addresses and credentials', (tester) async {
+    final t = await show(tester);
+    final nc = t.pages.networkCheck;
+    await tester.tap(find.text(nc.start));
+    await tester.pump();
+    reports.add(
+      NetworkCheckReport(
+        done: true,
+        results: [
+          NetworkCheckResult(
+            id: NetworkCheckId.NETWORK_CHECK_TLS,
+            status: NetworkCheckStatus.NETWORK_CHECK_STATUS_FAILED,
+            targets: [
+              _target(
+                'probe.example.com',
+                NetworkCheckStatus.NETWORK_CHECK_STATUS_FAILED,
+                detail: 'failed at 203.0.113.7 token=target-secret vless://12345678-1234-1234-1234-123456789abc@example.com:443',
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    await tester.pump();
+    await tester.tap(find.text(nc.checks.tls.title));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('probe.example.com'), findsNothing);
+    expect(find.textContaining('203.0.113.7'), findsNothing);
+    expect(find.textContaining('target-secret'), findsNothing);
+    expect(find.textContaining('example.com'), findsNothing);
+    expect(find.textContaining('<domain>.com'), findsOneWidget);
+    expect(find.textContaining('<ipv4>'), findsOneWidget);
+    expect(find.textContaining('<redacted>'), findsOneWidget);
+    expect(find.textContaining('<link>'), findsOneWidget);
+  });
+
   testWidgets('while connection status is loading the check stays disabled', (tester) async {
     final t = await show(tester, connectionLoading: true);
     final nc = t.pages.networkCheck;
