@@ -99,9 +99,9 @@ jobs:
           SULTAN_ANDROID_KEY_ALIAS: ${{ secrets.SULTAN_ANDROID_KEY_ALIAS }}
         run: |
           set -euo pipefail
-          if [ -z "${SULTAN_ANDROID_KEYSTORE_BASE64:-}" ] || \\
-             [ -z "${SULTAN_ANDROID_STORE_PASSWORD:-}" ] || \\
-             [ -z "${SULTAN_ANDROID_KEY_PASSWORD:-}" ] || \\
+          if [ -z "${SULTAN_ANDROID_KEYSTORE_BASE64:-}" ] || \
+             [ -z "${SULTAN_ANDROID_STORE_PASSWORD:-}" ] || \
+             [ -z "${SULTAN_ANDROID_KEY_PASSWORD:-}" ] || \
              [ -z "${SULTAN_ANDROID_KEY_ALIAS:-}" ]; then
             echo "::warning::Android signing secrets are incomplete; this validation build will use the ephemeral CI debug key."
             exit 0
@@ -109,10 +109,10 @@ jobs:
           umask 077
           printf '%s' "$SULTAN_ANDROID_KEYSTORE_BASE64" | base64 --decode > android/sultan-upload.jks
           {
-            printf 'storePassword=%s\\n' "$SULTAN_ANDROID_STORE_PASSWORD"
-            printf 'keyPassword=%s\\n' "$SULTAN_ANDROID_KEY_PASSWORD"
-            printf 'keyAlias=%s\\n' "$SULTAN_ANDROID_KEY_ALIAS"
-            printf 'storeFile=../sultan-upload.jks\\n'
+            printf 'storePassword=%s\n' "$SULTAN_ANDROID_STORE_PASSWORD"
+            printf 'keyPassword=%s\n' "$SULTAN_ANDROID_KEY_PASSWORD"
+            printf 'keyAlias=%s\n' "$SULTAN_ANDROID_KEY_ALIAS"
+            printf 'storeFile=../sultan-upload.jks\n'
           } > android/key.properties
           echo "Stable Android signing configuration created (secret values are not printed)."
 
