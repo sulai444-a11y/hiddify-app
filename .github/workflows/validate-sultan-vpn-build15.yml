@@ -107,6 +107,9 @@ jobs:
             echo "APK application ID is not com.sulvpn.two"
             exit 1
           }
+          APKSIGNER="$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -n "$APKSIGNER" || { echo "Android apksigner was not found"; exit 1; }
+          "$APKSIGNER" verify --verbose "$UNIVERSAL_APK"
           cp "$UNIVERSAL_APK" out/SULTAN-VPN-Build-15-Universal.apk
           (cd out && sha256sum SULTAN-VPN-Build-15-Universal.apk | tee SHA256SUMS.txt)
 
