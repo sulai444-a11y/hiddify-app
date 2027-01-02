@@ -182,6 +182,23 @@ void main() {
     });
   }
 
+  testWidgets('network check errors redact profile links and credentials', (tester) async {
+    final t = await show(tester);
+    final nc = t.pages.networkCheck;
+    await tester.tap(find.text(nc.start));
+    await tester.pump();
+    reports.addError(
+      StateError(
+        'probe failed for vless://12345678-1234-1234-1234-123456789abc@example.com:443 token=super-secret-value',
+      ),
+    );
+    await tester.pump();
+    final failure = find.textContaining(nc.failed(error: '<link> <redacted>'));
+    expect(failure, findsOneWidget);
+    expect(find.textContaining('super-secret-value'), findsNothing);
+    expect(find.textContaining('example.com'), findsNothing);
+  });
+
   testWidgets('while connection status is loading the check stays disabled', (tester) async {
     final t = await show(tester, connectionLoading: true);
     final nc = t.pages.networkCheck;
