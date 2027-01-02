@@ -1,8 +1,10 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/theme/theme_extensions.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
+import 'package:hiddify/features/crash_report/data/report_scrub.dart';
 import 'package:hiddify/features/network_check/notifier/network_check_provider.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -31,7 +33,7 @@ class NetworkCheckPage extends HookConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     final nc = t.pages.networkCheck;
     final status = ref.watch(connectionNotifierProvider).value;
-    final disconnected = status?.isDisconnected ?? true;
+    final disconnected = status?.isDisconnected == true;
     // the check runs once asked, and again for each "check again"
     final started = useState(false);
     final check = started.value && disconnected ? ref.watch(networkCheckProvider) : null;
@@ -72,11 +74,28 @@ class NetworkCheckPage extends HookConsumerWidget {
                 const Gap(12),
                 _Notice(
                   icon: Icons.error_outline_rounded,
-                  text: nc.failed(error: '${check.error}'),
+                  text: nc.failed(error: scrubReportText('${check.error}')),
                 ),
               ],
               if (report != null) ...[
-                if (report.done) ...[const Gap(16), _SuggestionCard(report: report)],
+                if (report.done) ...[
+                  const Gap(16),
+                  _SuggestionCard(report: report),
+                  const Gap(12),
+                  Text(
+                    t.pages.proxies.connectToSeeProxies,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const Gap(8),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: OutlinedButton.icon(
+                      onPressed: () => context.pushNamed('proxies'),
+                      icon: const Icon(Icons.dns_rounded),
+                      label: Text(t.pages.proxies.title),
+                    ),
+                  ),
+                ],
                 const Gap(16),
                 for (final result in report.results) _CheckTile(result: result),
               ],
@@ -246,10 +265,10 @@ class _CheckTile extends ConsumerWidget {
             dense: true,
             contentPadding: EdgeInsets.zero,
             leading: _StatusIcon(status: target.status, size: 18),
-            title: Text(target.name, textDirection: TextDirection.ltr),
+            title: Text(scrubReportText(target.name), textDirection: TextDirection.ltr),
             subtitle: target.detail.isEmpty
                 ? null
-                : Text(target.detail, textDirection: TextDirection.ltr, style: theme.textTheme.bodySmall),
+                : Text(scrubReportText(target.detail), textDirection: TextDirection.ltr, style: theme.textTheme.bodySmall),
             trailing: target.status == NetworkCheckStatus.NETWORK_CHECK_STATUS_CHECKING
                 ? null
                 : Text(nc.time(ms: target.durationMs.toInt()), style: theme.textTheme.bodySmall),
