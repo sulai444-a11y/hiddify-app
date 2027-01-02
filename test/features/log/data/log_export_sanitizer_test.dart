@@ -52,4 +52,21 @@ auth_token=abc123
       expect(exportedText, contains(marker), reason: 'Missing marker: $marker');
     }
   });
+
+  test('does not fail on malformed UTF-8 in a diagnostic log', () async {
+    final directory = await Directory.systemTemp.createTemp('sultan-log-bytes-test-');
+    addTearDown(() => directory.delete(recursive: true));
+
+    final source = File('${directory.path}/app.log');
+    final original = [0x6c, 0x6f, 0x67, 0xff, 0xfe, 0x0a];
+    await source.writeAsBytes(original);
+
+    final exported = await createSanitizedLogExport(source);
+    final exportedBytes = await exported.readAsBytes();
+
+    expect(exported.path, isNot(source.path));
+    expect(await source.readAsBytes(), original);
+    expect(exportedBytes, isNotEmpty);
+    expect(await exported.readAsString(), contains('log'));
+  });
 }
